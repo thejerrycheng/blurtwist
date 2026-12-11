@@ -1,0 +1,27 @@
+% Shared style of the two drawn figures (Fig. 1, Fig. 2): colours, fonts, cards, badges, rounded images.
+\definecolor{canvas}{HTML}{F5F5F7}
+\definecolor{label}{HTML}{1D1D1F}
+\definecolor{label2}{HTML}{86868B}
+\definecolor{gridC}{HTML}{DADCE0}
+\definecolor{blueL}{HTML}{0071E3}
+\definecolor{orangeL}{HTML}{FF9500}
+\colorlet{orange}{orangeL}
+\newfontfamily\heavy{Helvetica Neue Bold}
+\newcommand{\fStage}{\heavy\fontsize{7.4}{8.4}\selectfont}
+\newcommand{\fHead}{\fontsize{5.8}{6.6}\selectfont\bfseries}
+\newcommand{\fLbl}{\fontsize{5.4}{6.2}\selectfont}
+\newcommand{\bdg}[1]{\tikz[baseline={([yshift=-0.6ex]current bounding box.center)}]\node[circle, fill=label, text=white,
+  inner sep=0, minimum size=3.0mm, font=\fontsize{5.4}{5.4}\selectfont\bfseries]{#1};}
+\tikzset{
+  soft/.style={blur shadow={shadow blur steps=6, shadow xshift=0mm, shadow yshift=-0.22mm, shadow blur radius=0.8mm, shadow opacity=14}},
+  card/.style={fill=white, rounded corners=1.6mm, soft},
+  panel/.style={rounded corners=3mm, fill=canvas},
+  stage/.style={anchor=west, font=\fStage, text=label},
+  pill/.style={rounded corners=2.0mm, fill=#1!13, text=label, font=\fLbl, inner sep=0.7mm, align=center},
+  tag/.style={font=\fLbl, text=label, fill=white, fill opacity=0.92, text opacity=1, rounded corners=1.0mm, inner sep=0.8mm},
+  capt/.style={font=\fLbl, text=label2, anchor=north},
+}
+% rounded-corner image: \rimg{name}{(north west)}{width mm}{height mm}{file}
+\newcommand{\rimg}[5]{\node[anchor=north west, inner sep=0, minimum width=#3mm, minimum height=#4mm,
+  rounded corners=1.2mm, soft, path picture={\node[inner sep=0, anchor=center] at (path picture bounding box.center)
+  {\includegraphics[width=#3mm, height=#4mm]{#5}};}] (#1) at #2 {};}

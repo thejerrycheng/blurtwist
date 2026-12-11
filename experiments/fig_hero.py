@@ -1,11 +1,14 @@
-"""Paper Fig. 1 (hero, mb_hero.pdf): a hand-drawn TikZ diagram (figures_src/hero/mb_hero.tex) of the arm, the camera,
-one exposure and what the blur gives back. It carries no measured numbers.
+"""Paper Figs. 1 and 2, the two drawn figures: Fig. 1 overview (mb_hero.pdf) and Fig. 2 method (mb_technique.pdf).
 
-Needs LuaLaTeX (TeX Live / MacTeX, with fontspec, unicode-math, TeX Gyre Termes Math and TikZ) and the Helvetica
-system font of macOS (/System/Library/Fonts/Helvetica.ttc); elsewhere edit the \\setmainfont line of the .tex file.
+They are TikZ drawings (figures_src/fig1_overview.tex, fig2_method.tex) around real images and numbers from this
+repository: figures_src/make_assets.py prepares them in figures_src/assets (rig photo, robot depth, one real 1/8 s
+photo with its measured streaks, one patch and its cepstrum, the twist estimate against the robot log).
 
-    python experiments/fig_hero.py
-Output: outputs/figures/mb_hero.pdf.
+Needs LuaLaTeX (TeX Live / MacTeX with fontspec, unicode-math, fontawesome5, TikZ) and the Helvetica Neue font of
+macOS; elsewhere edit the \\setmainfont line of the two .tex files.
+
+    python experiments/fig_hero.py             # rebuild the assets, then both figures
+Output: outputs/figures/mb_hero.pdf, outputs/figures/mb_technique.pdf.
 """
 import shutil
 import subprocess
@@ -16,21 +19,25 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from blurtwist import config  # noqa: E402
 
-SRC = config.ROOT / "figures_src" / "hero" / "mb_hero.tex"
+SRC = config.ROOT / "figures_src"
+FIGS = {"fig1_overview": "mb_hero.pdf", "fig2_method": "mb_technique.pdf"}
 
 
 def main() -> int:
+    subprocess.run([sys.executable, str(SRC / "make_assets.py")], check=True)
     if shutil.which("lualatex") is None:
-        print("lualatex not found: the hero figure is skipped (it is a drawing; no result depends on it)")
+        print("lualatex not found: Figs. 1-2 are skipped (they are drawings; no number depends on them)")
         return 0
+    config.FIG.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        shutil.copy(SRC, tmp)
-        r = subprocess.run(["lualatex", "-interaction=nonstopmode", "-halt-on-error", SRC.name], cwd=tmp, capture_output=True, text=True)
-        if r.returncode:
-            print(r.stdout[-1500:])
-            return 1
-        shutil.copy(Path(tmp) / "mb_hero.pdf", config.FIG / "mb_hero.pdf")
-    print("wrote outputs/figures/mb_hero.pdf")
+        shutil.copytree(SRC, tmp, dirs_exist_ok=True)
+        for name, out in FIGS.items():
+            r = subprocess.run(["lualatex", "-interaction=nonstopmode", "-halt-on-error", f"{name}.tex"], cwd=tmp, capture_output=True, text=True)
+            if r.returncode:
+                print(r.stdout[-1500:])
+                return 1
+            shutil.copy(Path(tmp) / f"{name}.pdf", config.FIG / out)
+            print(f"wrote outputs/figures/{out}")
     return 0
 
 

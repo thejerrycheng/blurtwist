@@ -3,7 +3,7 @@
 #   bash scripts/run_all.sh          everything (about 1.2 h)
 #   bash scripts/run_all.sh real     real-robot results only (about 25 min)
 #   bash scripts/run_all.sh sim      simulation study only (about 45 min)
-#   bash scripts/run_all.sh figs     Fig. 1 only (needs LuaLaTeX)
+#   bash scripts/run_all.sh figs     Figs. 1-2 only (needs LuaLaTeX)
 # Outputs: outputs/figures (figures), outputs/numbers (LaTeX numbers and tables), outputs/results (JSON).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -44,7 +44,7 @@ sim() {
   run experiments/sim_design.py                                       # Table 2 (~10 min)
 }
 figs() {
-  run experiments/fig_hero.py                                         # Fig. 1 (needs LuaLaTeX)
+  run experiments/fig_hero.py                                         # Figs. 1-2 (needs LuaLaTeX)
 }
 case "${1:-all}" in
   all)  real; sim; figs ;;

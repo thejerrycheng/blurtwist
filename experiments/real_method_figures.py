@@ -2,13 +2,12 @@
 
   mb_real_principle.pdf   Fig. "The method on one real photo": a blurred 1/8 s frame and its per-patch blur vectors
                           (cepstrum, blue) over the streaks the robot log predicts (white);
-  mb_technique.pdf        Fig. "technique": measure (cepstrum) -> model (A xi = b) -> solve (RANSAC + Huber);
   mb_real_moves.pdf       Fig. "real moves": six camera motions read from real frames, with each frame's twist error;
   mb_real_breakdown.tex   Table "breakdown": twist errors by motion, direction, speed and shutter, ours vs Image as an IMU.
 
     python experiments/real_method_figures.py
 Inputs: outputs/assets (experiments/real_examples.py), mb_real_stats.json (experiments/real_stats.py).
-Outputs: outputs/figures/{mb_real_principle,mb_technique,mb_real_moves}.pdf, outputs/numbers/mb_real_breakdown.tex.
+Outputs: outputs/figures/{mb_real_principle,mb_real_moves}.pdf, outputs/numbers/mb_real_breakdown.tex.
 """
 import json
 import sys
@@ -17,7 +16,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -72,31 +70,9 @@ def extra():
         L.append(f"Shutter (all) & {k}\\,s, IMU-net {ia[k]['ew'][0]:.1f} & {s['n']} & {f2(s)} & {f1(s)} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     (config.NUM / "mb_real_breakdown.tex").write_text("\n".join(L) + "\n")
-    # Fig. "technique": the method in three steps, measure -> model -> solve
-    BL, INK, GR, BAND = "#0071E3", "#1D1D1F", "#6E6E73", "#F5F5F7"
-    fig = plt.figure(figsize=(3.4, 1.45)); W3 = 1 / 3
-    for k, (t, sub) in enumerate((("Measure", "cepstrum peak = streak $\\mathbf{d}$"), ("Model", "linear in the twist"),
-                                   ("Solve", "~290 patches, no learning"))):
-        x0 = k * W3 + 0.01
-        fig.patches.append(FancyBboxPatch((x0, 0.06), W3 - 0.045, 0.80, boxstyle="round,pad=0,rounding_size=0.04", transform=fig.transFigure, fc=BAND, ec="none"))
-        fig.text(x0 + 0.02, 0.92, f"{k + 1}", color="white", fontsize=6.5, fontweight="bold", ha="center", va="center",
-                 bbox=dict(boxstyle="circle,pad=0.25", fc=BL, ec="none"))
-        fig.text(x0 + 0.045, 0.92, t, fontsize=7.5, fontweight="bold", color=INK, va="center")
-        fig.text(x0 + (W3 - 0.045) / 2, 0.13, sub, fontsize=5.6, color=GR, ha="center", va="center")
-        if k < 2:
-            fig.patches.append(FancyArrowPatch((x0 + W3 - 0.04, 0.48), (x0 + W3 + 0.005, 0.48), transform=fig.transFigure, arrowstyle="-|>", mutation_scale=7, color=GR, lw=0.8))
-    a1 = fig.add_axes([0.025, 0.27, 0.13, 0.5], zorder=5); a1.imshow(Image.open(A / "real_patch.jpg")); a1.axis("off")
-    a2 = fig.add_axes([0.16, 0.25, 0.14, 0.54], zorder=5); a2.imshow(Image.open(A / "real_cepstrum.png")); a2.axis("off")
-    fig.text(W3 + 0.01 + (W3 - 0.045) / 2, 0.52, "$\\mathbf{A}\\,\\boldsymbol{\\xi}=\\mathbf{b}$", fontsize=8, ha="center", va="center", color=INK)
-    fig.text(W3 + 0.01 + (W3 - 0.045) / 2, 0.33, "$\\mathbf{A}$: shutter, pixel, robot depth\n$\\boldsymbol{\\xi}$: twist $(\\mathbf{v},\\boldsymbol{\\omega})$   $\\mathbf{b}$: streaks", fontsize=5.4, ha="center", va="center", color=GR, linespacing=1.3)
-    for j, (lab, y) in enumerate((("RANSAC, sign-free", 0.62), ("Huber least squares", 0.40))):
-        xc = 2 * W3 + 0.01 + (W3 - 0.045) / 2
-        fig.text(xc, y, lab, fontsize=6, ha="center", va="center", color=INK, bbox=dict(boxstyle="round,pad=0.35,rounding_size=0.6", fc="white", ec="#D2D2D7", lw=0.6))
-    fig.patches.append(FancyArrowPatch((2 * W3 + 0.01 + (W3 - 0.045) / 2, 0.555), (2 * W3 + 0.01 + (W3 - 0.045) / 2, 0.47), transform=fig.transFigure, arrowstyle="-|>", mutation_scale=6, color=GR, lw=0.7))
-    fig.savefig(F / "mb_technique.pdf"); plt.close(fig)
 
 
 if __name__ == "__main__":
     principle()
     extra()
-    print("wrote outputs/figures/{mb_real_principle,mb_technique,mb_real_moves}.pdf, outputs/numbers/mb_real_breakdown.tex")
+    print("wrote outputs/figures/{mb_real_principle,mb_real_moves}.pdf, outputs/numbers/mb_real_breakdown.tex")

@@ -63,7 +63,8 @@ def main() -> int:
 
     # one confident patch (bright, textured, inlier), at the pyramid scale it was measured at, and its cepstrum
     lum = np.array([img[max(int(q[1] + P.CY) - 32, 0):int(q[1] + P.CY) + 32, max(int(q[0] + P.CX) - 32, 0):int(q[0] + P.CX) + 32].mean() for q in o])
-    k = int(np.argmax(o[:, 5] * inl * lum * (o[:, 6] == 1)))
+    onbox = (o[:, 0] + P.CX > 250) & (o[:, 0] + P.CX < 580) & (o[:, 1] + P.CY > 455) & (o[:, 1] + P.CY < 725)   # the cereal box
+    k = int(np.argmax(o[:, 5] * inl * lum * (onbox + 0.05)))
     s = int(o[k, 6]); n = P.PATCH
     x0, y0 = int(o[k, 0] + P.CX - n * s / 2 + 0.5), int(o[k, 1] + P.CY - n * s / 2 + 0.5)
     p = img[y0:y0 + n * s, x0:x0 + n * s].reshape(n, s, n, s, 3).mean((1, 3))
@@ -74,7 +75,9 @@ def main() -> int:
     C = np.fft.fftshift(np.real(np.fft.ifft2(np.log(Pw + 1e-3 * Pw.mean() + 1e-20))))
     R = 24; c = n // 2
     Cc = -C[c - R:c + R + 1, c - R:c + R + 1]; Cc[R - 1:R + 2, R - 1:R + 2] = 0
-    lo, hi = np.percentile(Cc, 90), np.percentile(Cc, 99.8)
+    from scipy.ndimage import gaussian_filter
+    Cc = gaussian_filter(Cc, 0.8)
+    lo, hi = np.percentile(Cc, 96), np.percentile(Cc, 99.9)
     neg = np.clip((Cc - lo) / (hi - lo), 0, 1)                         # the dips (negative peaks), in blue
     blue, white = np.array([0, 113, 227]), np.array([250, 250, 252])
     rgb = (white + (blue - white) * neg[..., None]).astype(np.uint8)

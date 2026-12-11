@@ -4,6 +4,8 @@
 
 **[Report (PDF)](docs/BlurTwist_report.pdf)** · **[Poster (PDF)](docs/BlurTwist_poster.pdf)** · **[Project page (videos)](https://thejerrycheng.github.io/blurtwist.html)**
 
+<p align="center"><img src="docs/media/overview.jpg" width="860"></p>
+
 A motion-blurred photo is usually thrown away. BlurTwist reads it instead: from **one** blurred photo it recovers how
 fast the camera was moving and turning while the shutter was open. That is all 6 numbers of its velocity
 ("twist"): 3 for translation and 3 for rotation. It needs **no neural network and no training**.
@@ -18,7 +20,7 @@ fast the camera was moving and turning while the shutter was open. That is all 6
 
 ## How it works
 
-<p align="center"><img src="docs/media/method.jpg" width="760"></p>
+<p align="center"><img src="docs/media/method.jpg" width="560"></p>
 
 1. **Measure.** In every 128 px patch, the *cepstrum* of the photo has a sharp dip at the blur streak `d`.
 2. **Model.** Each streak is a linear function of the camera twist: `d = A ξ`. Here `A` depends on the shutter
@@ -124,8 +126,8 @@ All scripts are in `experiments/`. An arrow means "run the first script, then th
 
 | Report | Shows | Script | Output (`outputs/`) |
 |---|---|---|---|
-| Fig. 1 | overview drawing | `fig_hero.py` (needs LuaLaTeX) | `figures/mb_hero.pdf` |
-| Fig. 2, 3 | the method, step by step / on one photo | `real_examples.py` → `real_method_figures.py` | `figures/mb_technique.pdf`, `mb_real_principle.pdf` |
+| Fig. 1, 2 | overview, method in three steps (drawn around real images) | `fig_hero.py` (needs LuaLaTeX) | `figures/mb_hero.pdf`, `mb_technique.pdf` |
+| Fig. 3 | the method on one real photo | `real_examples.py` → `real_method_figures.py` | `figures/mb_real_principle.pdf` |
 | Fig. 4 | robot depth + timing check | `real_depth_pair.py`, `real_sync.py` → `real_measure_figure.py` | `figures/mb_measure.pdf` |
 | Fig. 5 | hardware | `report_grids.py` | `figures/setup/` |
 | Fig. 6 | simulation | `sim_pilot.py` → `sim_report_figures.py` | `figures/mb_pilot.pdf` |
@@ -166,6 +168,7 @@ blurtwist/
 ├── outputs/                created when you run anything; never edited by hand
 ├── robot/                  the scripts that recorded the data on the real robot → robot/README.md
 ├── baselines/              how to re-run the learned baselines (their outputs are already in data/) → baselines/README.md
+├── figures_src/            TikZ sources of Figs. 1-2 and make_assets.py, which prepares their images
 └── docs/                   the report and poster (PDF); media/ holds the images and GIFs of this page
 ```
 
