@@ -1,13 +1,9 @@
-% Fig. 1 (overview): robot + camera | one blurred photo | twist and what it buys.
-% Standalone TikZ, LuaLaTeX. Light cards on a neutral canvas, one accent colour per idea:
-%   blue = what the robot knows, orange = what we measure / estimate.
-% Images and numbers: figures_src/assets (python figures_src/make_assets.py).
-% Build: python experiments/fig_hero.py  ->  outputs/figures/mb_hero.pdf
-\documentclass[border=0.3mm]{standalone}
+% Fig. 1 (overview), page width: (a) robot and camera | (b) one blurred photo | (c) velocity, then uses.
+% Style: assets/style.tex. Images and numbers: assets/ (python figures_src/make_assets.py).
+% Build: python experiments/fig_hero.py -> outputs/figures/mb_hero.pdf
+\documentclass[border=0pt]{standalone}
 \usepackage{fontspec}
-\setmainfont{Helvetica Neue}[BoldFont={Helvetica Neue Medium}, ItalicFont={Helvetica Neue Italic}]
 \usepackage{unicode-math}
-\setmathfont{TeX Gyre Termes Math}
 \usepackage{fontawesome5}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,shadows.blur}
@@ -15,59 +11,56 @@
 \input{assets/numbers.tex}
 
 \begin{document}
-\begin{tikzpicture}[x=1mm,y=1mm, line cap=round, line join=round, >={Stealth[length=1.3mm,width=1.0mm]}, every node/.style={inner sep=0}]
-\def\PB{-55}
-% ------------------------------------------------------------------ panels
-\fill[panel] (0,0)   rectangle (52,\PB);
-\fill[panel] (55,0)  rectangle (121,\PB);
-\fill[panel] (124,0) rectangle (178,\PB);
-\node[stage] at (2.6,-3.6)   {\bdg{a}\,Robot and camera};
-\node[stage] at (57.6,-3.6)  {\bdg{b}\,One blurred photo};
-\node[stage] at (126.6,-3.6) {\bdg{c}\,Velocity, then uses};
+\begin{tikzpicture}[x=1mm,y=1mm, line cap=round, line join=round, >={Stealth[length=1.2mm,width=0.95mm]}, every node/.style={inner sep=0}]
+\def\PB{-56}
+\fill[panel] (0,0)     rectangle (50.4,\PB);
+\fill[panel] (53,0)    rectangle (119.6,\PB);
+\fill[panel] (122.2,0) rectangle (174.4,\PB);
+\node[title] at (2.4,-3.3)   {(a) Robot and camera};
+\node[title] at (55.4,-3.3)  {(b) One blurred photo};
+\node[title] at (124.6,-3.3) {(c) Velocity, then uses};
 
-% ------------------------------------------------------------------ (a) robot + camera
-\rimg{rig}{(2.5,-7.0)}{47}{35.25}{assets/rig.jpg}
-\node[tag, anchor=south west] at (3.6,-41.1) {Franka FR3 \,+\, Sony a7R III};
-\rimg{dep}{(2.5,-44.0)}{14.5}{9.7}{assets/depth.jpg}
-\node[anchor=west, font=\fLbl, text=label, align=left] at (18.8,-46.4) {\textcolor{blueL}{\textbf{depth} $Z$}\; from two poses};
-\node[anchor=west, font=\fLbl, text=label, align=left] at (18.8,-51.0) {\textcolor{blueL}{\textbf{true velocity} $\symbfit{\xi}$}\; from joints};
+% ------------------------------------------------------------------ (a)
+\rimg{rig}{(2.4,-6.4)}{45.6}{34.2}{assets/rig.jpg}
+\node[tag, anchor=south west] at (3.4,-39.6) {Franka FR3 + Sony a7R III};
+\rimg{dep}{(2.4,-43.2)}{15.6}{10.4}{assets/depth.jpg}
+\node[txt, anchor=west] at (20.4,-45.6) {depth $Z$ (two poses)};
+\node[txt, anchor=west] at (20.4,-51.2) {velocity $\symbfit{\xi}$ (joint log)};
 
-% ------------------------------------------------------------------ (b) one blurred photo
-\rimg{ph}{(57.5,-7.0)}{61}{40.7}{assets/photo_vectors.jpg}
-\node[tag, anchor=north west] at (58.6,-8.1) {\faCamera\; 1/8 s exposure};
-\node[tag, anchor=south west] at (58.6,-46.6) {\tikz[baseline=-0.6ex]\draw[orange!90!black, line width=0.9pt] (0,0) -- (2.4,0);\; measured streak $\mathbf d_i$ per patch};
-% the three steps
-\foreach \x/\t [count=\k] in {57.5/cepstrum, 79.0/{$\mathbf d_i=\mathbf A_i\symbfit{\xi}$}, 100.5/robust fit} {
-  \node[pill=orangeL, anchor=north west, minimum width=18.5mm, minimum height=4.6mm] (s\k) at (\x,-49.4) {\t};
+% ------------------------------------------------------------------ (b)
+\rimg{ph}{(55.4,-6.4)}{61.8}{41.2}{assets/photo_vectors.jpg}
+\node[tag, anchor=north west] at (56.4,-7.4) {\faCamera\; 1/8 s exposure};
+\node[tag, anchor=south west] at (56.4,-46.6) {\tikz[baseline=-0.6ex]\draw[orangeL, line width=1pt] (0,0) -- (2.4,0);\; streak $\mathbf d_i$ per patch};
+\foreach \x/\t [count=\k] in {55.4/cepstrum, 77.0/{$\mathbf d_i=\mathbf A_i\symbfit{\xi}$}, 98.6/robust fit} {
+  \node[pill, anchor=north west, minimum width=18.6mm, minimum height=4.6mm] (s\k) at (\x,-49.8) {\t};
 }
-\draw[->, line width=0.6pt, draw=label2] (s1.east) -- (s2.west);
-\draw[->, line width=0.6pt, draw=label2] (s2.east) -- (s3.west);
+\draw[flow] (s1.east) -- (s2.west);
+\draw[flow] (s2.east) -- (s3.west);
 
-% ------------------------------------------------------------------ (c) velocity, then uses
-\fill[card] (126.5,-7.0) rectangle (175.5,-31.0);
-\node[anchor=north west, font=\fHead, text=label] at (128.2,-8.6) {6-DoF twist $\symbfit{\xi}=(\mathbf v,\symbfit{\omega})$};
-% bars: ours (orange) and the robot log (grey outline); 1 unit = 100 mm/s or 10 deg/s
-\def\Y{-20.6}\def\S{5.2}
-\draw[gridC, line width=0.4pt] (128.8,\Y) -- (173.6,\Y);
-\draw[gridC, line width=0.4pt, dash pattern=on 0.6pt off 0.6pt] (151.6,-14.4) -- (151.6,-27.0);
-\foreach \e [count=\i] in \twest { \pgfmathsetmacro\xx{126.9+\i*7.0+(\i>3)*2.4}
-  \fill[orangeL, rounded corners=0.25mm] (\xx-1.55,\Y) rectangle (\xx+0.05,\Y+\S*\e); }
-\foreach \g [count=\i] in \twgt { \pgfmathsetmacro\xx{126.9+\i*7.0+(\i>3)*2.4}
-  \draw[label2, line width=0.5pt, rounded corners=0.25mm] (\xx+0.25,\Y) rectangle (\xx+1.85,\Y+\S*\g); }
-\foreach \l [count=\i] in {{v_x},{v_y},{v_z},{\omega_x},{\omega_y},{\omega_z}} { \pgfmathsetmacro\xx{126.9+\i*7.0+(\i>3)*2.4}
-  \node[font=\fontsize{4.8}{5}\selectfont, text=label2] at (\xx+0.15,-28.9) {$\l$}; }
-\node[anchor=north east, font=\fontsize{4.6}{5}\selectfont, text=label2] at (174.6,-8.9)
-  {\tikz\fill[orangeL] (0,0) rectangle (1.6,1.6);\;ours\quad\tikz\draw[label2, line width=0.5pt] (0,0) rectangle (1.6,1.6);\;robot};
-\node[anchor=north east, font=\fontsize{4.8}{5}\selectfont, text=label2] at (174.6,-12.2) {error vs.\ robot: \errw\,°/s, \errv\,mm/s};
-% uses: deblur, burst, bokeh
-\foreach \x/\f/\t [count=\k] in {126.5/app_deblur/deblur, 143.3/app_burst/low-light burst, 160.1/app_bokeh/bokeh shapes} {
-  \rimg{u\k}{(\x,-34.0)}{15.4}{12.0}{assets/\f.jpg}
+% ------------------------------------------------------------------ (c)
+\fill[card] (124.6,-6.4) rectangle (172.0,-32.0);
+\node[txt, anchor=north west] at (126.2,-7.9) {$\symbfit{\xi}=(\mathbf v,\symbfit{\omega})$};
+\node[txt, anchor=north east] at (170.6,-7.9)
+  {\tikz\filldraw[fill=orangeF, draw=orangeL, line width=0.5pt] (0,0) rectangle (1.7,1.7);\;ours\quad\tikz\filldraw[fill=greyF, draw=grey, line width=0.5pt] (0,0) rectangle (1.7,1.7);\;robot};
+\node[note, anchor=north east] at (170.6,-11.4) {error \errw\,°/s, \errv\,mm/s};
+% bars (1 unit = 100 mm/s or 10 deg/s), as in Fig. 7: light fill, darker edge
+\def\Y{-21.8}\def\S{5.0}
+\draw[gridC, line width=0.4pt] (126.4,\Y) -- (170.6,\Y);
+\draw[gridC, line width=0.4pt] (148.6,-15.4) -- (148.6,-28.0);
+\foreach \g [count=\i] in \twgt { \pgfmathsetmacro\xx{124.3+\i*6.9+(\i>3)*1.6}
+  \filldraw[fill=greyF, draw=grey, line width=0.5pt] (\xx-1.75,\Y) rectangle (\xx-0.05,\Y+\S*\g); }
+\foreach \e [count=\i] in \twest { \pgfmathsetmacro\xx{124.3+\i*6.9+(\i>3)*1.6}
+  \filldraw[fill=orangeF, draw=orangeL, line width=0.5pt] (\xx+0.05,\Y) rectangle (\xx+1.75,\Y+\S*\e); }
+\foreach \l [count=\i] in {{v_x},{v_y},{v_z},{\omega_x},{\omega_y},{\omega_z}} { \pgfmathsetmacro\xx{124.3+\i*6.9+(\i>3)*1.6}
+  \node[txt] at (\xx,-29.9) {$\l$}; }
+% uses
+\foreach \x/\f/\t [count=\k] in {124.6/app_deblur/deblur, 140.6/app_burst/burst, 156.6/app_bokeh/bokeh} {
+  \rimg{u\k}{(\x,-35.0)}{15.4}{11.6}{assets/\f.jpg}
   \node[capt] at ($(u\k.south)+(0,-1.0)$) {\t};
 }
-\node[anchor=west, font=\fLbl, text=blueL] at (126.6,-52.6) {known motion, used forwards};
+\node[note, anchor=west] at (124.6,-53.0) {known motion, used forwards};
 
-% ------------------------------------------------------------------ flow between panels
-\draw[->, line width=0.9pt, draw=label2] (52.6,-27.4) -- (54.4,-27.4);
-\draw[->, line width=0.9pt, draw=label2] (121.6,-27.4) -- (123.4,-27.4);
+\draw[flow, line width=0.8pt] (50.6,-27.4) -- (52.8,-27.4);
+\draw[flow, line width=0.8pt] (119.8,-27.4) -- (122.0,-27.4);
 \end{tikzpicture}
 \end{document}

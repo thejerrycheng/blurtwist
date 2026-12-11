@@ -65,13 +65,13 @@ def main():
         ax2.bar(x, ours * sc, wdt, color=mb_style.OURS_FILL, edgecolor=mb_style.OURS, **bk)
         ax2.bar(x + wdt, iaai * sc, wdt, color=mb_style.BASE_FILL, edgecolor=mb_style.BASE, **bk)
         ew_i = np.rad2deg(np.linalg.norm(iaai[3:] - gt[3:]))
-        ax2.set_title(f"{r['full']['ew']:.1f} vs {ew_i:.1f}°/s", fontsize=7, fontweight="normal", loc="left", pad=2)
+        ax2.set_title(f"{r['full']['ew']:.1f} vs {ew_i:.1f}°/s", fontweight="normal", fontsize=6.5, loc="left", pad=2)
         ax2.axhline(0, color=mb_style.GRIDTEXT, lw=0.4); lim = max(1.25, 1.15 * np.abs(gt * sc).max()); ax2.set_ylim(-lim, lim)
-        ax2.set_xticks(x); ax2.set_xticklabels(names, fontsize=7); ax2.tick_params(length=1.5, pad=0.5, labelsize=7)
+        ax2.set_xticks(x); ax2.set_xticklabels(names); ax2.tick_params(length=1.5, pad=0.5)
         for sp in ("top", "right"): ax2.spines[sp].set_visible(False)
     from matplotlib.patches import Patch
     fig.legend([Patch(facecolor=mb_style.MUTED_FILL, edgecolor=mb_style.MUTED, lw=0.8), Patch(facecolor=mb_style.OURS_FILL, edgecolor=mb_style.OURS, lw=0.8), Patch(facecolor=mb_style.BASE_FILL, edgecolor=mb_style.BASE, lw=0.8)], ["robot log", "ours", "Image as an IMU"],
-               loc="lower center", ncol=3, fontsize=7, frameon=False, bbox_to_anchor=(0.5, -0.005))
+               loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.005))
     fig.subplots_adjust(left=0.005, right=0.995, top=0.95, bottom=0.09)
     fig.savefig(config.FIG / "mb_real_gallery.pdf", dpi=220)
     plt.close(fig)

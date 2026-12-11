@@ -51,30 +51,30 @@ def main() -> int:
     mb_style.apply()
     names = [r"$v_x$", r"$v_y$", r"$v_z$", r"$\omega_x$", r"$\omega_y$", r"$\omega_z$"]
     units = ["mm/s"] * 3 + ["°/s"] * 3
-    fig, axs = plt.subplots(2, 3, figsize=(3.4, 2.55))
+    fig, axs = plt.subplots(2, 3, figsize=(mb_style.COL_W, 2.55))
     stats, n_clip = [], []
     for k, ax in enumerate(axs.flat):
         g, e, i = G[:, k], E[:, k], I[:, k]
         lim = LIM_V if k < 3 else LIM_W                                # one range per row; outliers pinned to the edge
         ax.plot([-lim, lim], [-lim, lim], color=mb_style.INK, lw=0.5, ls="--", zorder=1)
         ok = np.isfinite(i)
-        ax.scatter(g[ok], np.clip(i[ok], -0.97 * lim, 0.97 * lim), s=5, marker="x", lw=0.5, color=mb_style.MUTED, zorder=2)
+        ax.scatter(g[ok], np.clip(i[ok], -0.97 * lim, 0.97 * lim), s=5, marker="x", lw=0.5, color=mb_style.BASE, alpha=0.75, zorder=2)
         inn = np.abs(e) <= lim
         ax.scatter(g[inn], e[inn], s=5, color=mb_style.OURS, lw=0, zorder=3)
         ax.scatter(g[~inn], np.clip(e[~inn], -0.97 * lim, 0.97 * lim), s=7, marker="^", facecolor="none", edgecolor=mb_style.OURS, lw=0.5, zorder=3)
         n_clip.append(int((~inn).sum()))
         ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim); ax.set_aspect("equal")
-        ax.tick_params(length=2, pad=1, labelsize=5.5)
-        ax.set_title(f"{names[k]} ({units[k]})", fontsize=7, pad=2)
+        ax.tick_params(length=2, pad=1)
+        ax.set_title(f"{names[k]} ({units[k]})", pad=2)
         mae = float(np.median(np.abs(e - g))); mae_i = float(np.nanmedian(np.abs(i - g)))
         slope = float(g @ e / (g @ g)); r2 = float(1 - np.sum((e - g) ** 2) / np.sum((g - g.mean()) ** 2))
         slope_i = float(g[ok] @ i[ok] / (g[ok] @ g[ok])) if ok.any() else np.nan
         stats.append((slope, r2, slope_i, mae, mae_i))
-    fig.supxlabel("robot log", fontsize=7, y=0.01); fig.supylabel("from the photo", fontsize=7, x=0.01)
+    fig.supxlabel("robot log", y=0.01); fig.supylabel("from the photo", x=0.01)
     from matplotlib.lines import Line2D
     fig.legend(handles=[Line2D([], [], marker="o", ls="", ms=3, color=mb_style.OURS, label="ours"),
-                        Line2D([], [], marker="x", ls="", ms=3, color=mb_style.MUTED, label="Image as an IMU")],
-               loc="upper center", ncol=2, fontsize=6.5, frameon=False, bbox_to_anchor=(0.5, 1.02), handletextpad=0.2)
+                        Line2D([], [], marker="x", ls="", ms=3, color=mb_style.BASE, label="Image as an IMU")],
+               loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.02), handletextpad=0.2)
     fig.tight_layout(pad=0.3, h_pad=0.4, w_pad=0.3, rect=(0.03, 0.03, 1, 0.94))
     fig.savefig(config.FIG / "mb_real_gt_scatter.pdf")
     plt.close(fig)

@@ -36,7 +36,7 @@ def main() -> int:
     rows = json.loads(config.result("mb_real_sync.json").read_text())["rows"]
     mb_style.apply()
 
-    W = 3.4
+    W = mb_style.COL_W
     h_img = (W - 0.42) / 2 * g0.shape[0] / g0.shape[1]
     fig = plt.figure(figsize=(W, h_img + 2.07))
     H = fig.get_figheight()
@@ -51,12 +51,12 @@ def main() -> int:
     im = a2.imshow(zt, cmap="viridis_r", vmin=0.9 * q[0], vmax=1.1 * q[-1]); label(a2, "(b) depth, 40 mm pair")
     for ax in (a1, a2):
         ax.axis("off")
-    cb = fig.colorbar(im, cax=cax); cb.outline.set_linewidth(0.4); cb.ax.tick_params(length=2, pad=1.5, labelsize=6.5)
-    cb.set_label("Z (m)", labelpad=1, fontsize=7)
+    cb = fig.colorbar(im, cax=cax); cb.outline.set_linewidth(0.4); cb.ax.tick_params(length=2, pad=1.5)
+    cb.set_label("Z (m)", labelpad=1)
 
     ph = 1.30
-    b3 = fig.add_axes([fx(0.36), fy(0.33), fx(1.24), fy(ph)])
-    b4 = fig.add_axes([fx(2.08), fy(0.33), fx(1.28), fy(ph)])
+    b3 = fig.add_axes([fx(0.36), fy(0.33), fx(1.20), fy(ph)])
+    b4 = fig.add_axes([fx(2.02), fy(0.33), fx(1.22), fy(ph)])
     for r in rows:
         x, y = np.asarray(r["scan_ms"]), np.asarray(r["scan"])
         k = (np.abs(x) <= 300) & (y > -0.5)
@@ -76,7 +76,7 @@ def main() -> int:
     b4.set_xticks([1 / 15, 1 / 8, 1 / 4, 1 / 2]); b4.set_xticklabels(["1/15", "1/8", "1/4", "1/2"]); b4.minorticks_off()
     b4.set_xlim(1 / 15 / 1.35, 1 / 2 * 1.35)
     b4.set_xlabel("exposure (s)", labelpad=1); b4.set_ylabel("best offset (ms)", labelpad=1)
-    b4.legend(loc="upper left", handletextpad=0.2, borderaxespad=0.2, labelspacing=0.2, fontsize=6.5)
+    b4.legend(loc="upper left", handletextpad=0.2, borderaxespad=0.2, labelspacing=0.2)
     label(b4, "(d) best offset")
     for ax in (b3, b4):
         ax.tick_params(length=2, pad=1.5)

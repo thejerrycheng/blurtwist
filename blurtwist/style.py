@@ -1,15 +1,16 @@
 """One plot style for every figure (matplotlib, headless Agg backend), sized for a two-column paper.
 
-  type      Helvetica (Arial / DejaVu Sans fallback), math in STIX; 7 pt labels, 6.5 pt ticks and legends,
-            7.5 pt bold panel titles "(a) ...", at the size the figure is printed (column width 3.33 in)
-  colours   colour-blind safe (Okabe-Ito): orange = ours, blue = learned baseline, black = robot / ground truth,
-            grey = ablations and references
+  type      Helvetica (Arial / DejaVu Sans fallback), math in STIX; 6.5 pt for all text and 7 pt bold panel titles
+            "(a) ...", at the size the figure is printed (column width 3.28 in). The drawn figures (figures_src) and the
+            photo grids of the report use the same sizes.
+  colours   colour-blind safe (Okabe-Ito): orange = ours, blue = learned baseline, grey = robot log and other
+            references; light fill + dark edge for bars and bands
   axes      thin dark-grey frame on the left and bottom, ticks outward, a light solid grid behind the data
 """
 import matplotlib
 matplotlib.use("Agg")
 
-COL_W, PAGE_W = 3.33, 6.88                       # column and page width of the paper (in)
+COL_W, PAGE_W = 3.28, 6.875                      # column and page width of the CVPR template (in)
 INK, GRID, GRIDTEXT = "#222222", "#E6E6E6", "#555555"
 OURS, OURS_FILL = "#E69F00", "#FBE9C6"          # Okabe-Ito orange
 BASE, BASE_FILL = "#0072B2", "#D6E8F4"          # Okabe-Ito blue
@@ -25,8 +26,8 @@ def apply():
     matplotlib.rcParams.update({
         "font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
         "mathtext.fontset": "stix",
-        "font.size": 7, "axes.titlesize": 7.5, "axes.titleweight": "bold", "axes.titlelocation": "left", "axes.titlepad": 3,
-        "axes.labelsize": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.5,
+        "font.size": 6.5, "axes.titlesize": 7, "axes.titleweight": "bold", "axes.titlelocation": "left", "axes.titlepad": 3,
+        "axes.labelsize": 6.5, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.5,
         "axes.edgecolor": GRIDTEXT, "axes.linewidth": 0.5, "axes.spines.top": False, "axes.spines.right": False,
         "axes.titlecolor": INK, "axes.labelcolor": INK, "xtick.color": GRIDTEXT, "ytick.color": GRIDTEXT,
         "xtick.labelcolor": INK, "ytick.labelcolor": INK, "text.color": INK,

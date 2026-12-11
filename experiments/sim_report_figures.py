@@ -57,10 +57,10 @@ EXP = P.EXPOSURES
 rr_ = lambda tau: [r for r in rows if abs(r["tau"] - tau) < 1e-9]
 bl = [float(np.median([r["blur_med"] for r in rr_(t)])) for t in EXP]
 # one column: the frame on top, the two sweeps below, all text at print size
-Wf = 3.4; ih = Wf * P.H / P.W
+Wf = mb_style.COL_W; ih = Wf * P.H / P.W
 fig = plt.figure(figsize=(Wf, ih + 2.22)); Hf = fig.get_figheight()
 ax = fig.add_axes([0, (Hf - 0.20 - ih) / Hf, 1, ih / Hf])
-pax = [fig.add_axes([0.40 / Wf, 0.62 / Hf, 1.22 / Wf, 1.12 / Hf]), fig.add_axes([2.12 / Wf, 0.62 / Hf, 1.22 / Wf, 1.12 / Hf])]
+pax = [fig.add_axes([0.40 / Wf, 0.62 / Hf, 1.18 / Wf, 1.12 / Hf]), fig.add_axes([2.06 / Wf, 0.62 / Hf, 1.18 / Wf, 1.12 / Hf])]
 o, inl, xi0 = D["1/30|obs"], D["1/30|inl"], D["xi"]
 ax.imshow(P.tonemap(D["1/30|img"]), interpolation="lanczos")
 pr = (1 / 30) * P.jac(o[:, 0], o[:, 1], o[:, 4]) @ xi0

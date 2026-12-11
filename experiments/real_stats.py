@@ -192,7 +192,7 @@ def main() -> int:
         a1.plot(np.full(len(v), i) + RNG.uniform(-0.15, 0.15, len(v)), v, "o", ms=2.0, mew=0, color=mb_style.OURS, alpha=0.7)
         m, lo, hi = res["by_shutter"][sh]["ew"]
         a1.errorbar(i + 0.3, m, yerr=[[m - lo], [hi - m]], fmt="_", color=mb_style.INK, ms=6, capsize=1.5, lw=0.8)
-    a1.set_yscale("log"); a1.set_xticks(range(len(shs))); a1.set_xticklabels(shs, fontsize=6.5); a1.set_xlabel("shutter (s)", labelpad=1)
+    a1.set_yscale("log"); a1.set_xticks(range(len(shs))); a1.set_xticklabels(shs); a1.set_xlabel("shutter (s)", labelpad=1)
     a1.set_title("(b) by shutter", loc="left", pad=3)
     for ax in axs:
         ax.tick_params(length=2, pad=1.5)

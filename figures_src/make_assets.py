@@ -21,7 +21,7 @@ from blurtwist.real import SENSOR_MM, WW, estimate, load_linear, log_twist, set_
 
 OUT = Path(__file__).resolve().parent / "assets"
 TRIAL = config.CAPTURES / "blur" / "all_motion" / "145927_mix5_1-8_r0.json"
-ORANGE, GREY = (230, 159, 0), (225, 225, 225)       # Okabe-Ito orange, as in the plots (blurtwist/style.py)
+ORANGE, GREY = (230, 159, 0), (140, 140, 140)       # Okabe-Ito orange, as in the plots (blurtwist/style.py)
 
 
 def disp(x):
@@ -35,11 +35,13 @@ def main() -> int:
     w, h = rig.size
     rig.crop((0, int(0.04 * h), w, int(0.04 * h) + int(w * 0.75))).resize((800, 600), Image.LANCZOS).save(OUT / "rig.jpg", quality=88)
 
-    # robot stereo depth: near = dark blue, far = light
+    # robot stereo depth, coloured exactly as in Fig. 4 (viridis_r over the 0.9 x 5th to 1.1 x 95th percentile)
+    import matplotlib.cm as cm
     Z = np.load(config.DEPTH)
-    t = np.clip((np.log(Z) - np.log(0.4)) / (np.log(4.0) - np.log(0.4)), 0, 1)
-    c0, c1 = np.array([10, 60, 140]), np.array([225, 238, 252])
-    Image.fromarray((c0 + (c1 - c0) * t[..., None]).astype(np.uint8)).resize((640, 427), Image.LANCZOS).save(OUT / "depth.jpg", quality=88)
+    q = json.loads((config.REAL / "depth_pair.json").read_text())["z_percentiles_m"]
+    t = np.clip((Z - 0.9 * q[0]) / (1.1 * q[-1] - 0.9 * q[0]), 0, 1)
+    rgb = (255 * cm.viridis_r(t)[..., :3]).astype(np.uint8)
+    Image.fromarray(rgb).resize((640, 427), Image.LANCZOS).save(OUT / "depth.jpg", quality=88)
 
     # one real photo, its blur vectors (orange: inliers; light grey: rejected), the twist vs the robot's
     rec = json.loads(TRIAL.read_text()); cal = json.loads(config.CALIB.read_text())

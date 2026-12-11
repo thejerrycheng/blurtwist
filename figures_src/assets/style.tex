@@ -1,27 +1,34 @@
-% Shared style of the two drawn figures (Fig. 1, Fig. 2): colours, fonts, cards, badges, rounded images.
+% Shared style of the drawn figures (Figs. 1-3). Same type and colours as the plots (blurtwist/style.py):
+%   Helvetica, 7 pt bold panel titles "(a) ...", 6.5 pt for all other text; math in STIX Two;
+%   orange = ours, blue = learned baseline, grey = robot log and references (light fill + darker edge).
+% The figures are drawn at the size they are printed (page width 174.6 mm, column width 83.3 mm).
+\setmainfont{Helvetica}[BoldFont={Helvetica Bold}, ItalicFont={Helvetica Oblique}]
+\setmathfont{STIX Two Math}
 \definecolor{canvas}{HTML}{F5F5F7}
-\definecolor{label}{HTML}{1D1D1F}
-\definecolor{label2}{HTML}{86868B}
-\definecolor{gridC}{HTML}{DADCE0}
-\definecolor{blueL}{HTML}{0072B2}
+\definecolor{ink}{HTML}{222222}
+\definecolor{frame}{HTML}{555555}
+\definecolor{grey}{HTML}{8C8C8C}
+\definecolor{greyF}{HTML}{EDEDED}
 \definecolor{orangeL}{HTML}{E69F00}
-\colorlet{orange}{orangeL}
-\newfontfamily\heavy{Helvetica Neue Bold}
-\newcommand{\fStage}{\heavy\fontsize{7.4}{8.4}\selectfont}
-\newcommand{\fHead}{\fontsize{5.8}{6.6}\selectfont\bfseries}
-\newcommand{\fLbl}{\fontsize{5.4}{6.2}\selectfont}
-\newcommand{\bdg}[1]{\tikz[baseline={([yshift=-0.6ex]current bounding box.center)}]\node[circle, fill=label, text=white,
-  inner sep=0, minimum size=3.0mm, font=\fontsize{5.4}{5.4}\selectfont\bfseries]{#1};}
+\definecolor{orangeF}{HTML}{FBE9C6}
+\definecolor{blueL}{HTML}{0072B2}
+\definecolor{gridC}{HTML}{E6E6E6}
+\newcommand{\fTitle}{\fontsize{7}{8.4}\selectfont\bfseries}
+\newcommand{\fText}{\fontsize{6.5}{7.8}\selectfont}
 \tikzset{
-  soft/.style={blur shadow={shadow blur steps=6, shadow xshift=0mm, shadow yshift=-0.22mm, shadow blur radius=0.8mm, shadow opacity=14}},
-  card/.style={fill=white, rounded corners=1.6mm, soft},
-  panel/.style={rounded corners=3mm, fill=canvas},
-  stage/.style={anchor=west, font=\fStage, text=label},
-  pill/.style={rounded corners=2.0mm, fill=#1!13, text=label, font=\fLbl, inner sep=0.7mm, align=center},
-  tag/.style={font=\fLbl, text=label, fill=white, fill opacity=0.92, text opacity=1, rounded corners=1.0mm, inner sep=0.8mm},
-  capt/.style={font=\fLbl, text=label2, anchor=north},
+  soft/.style={blur shadow={shadow blur steps=6, shadow xshift=0mm, shadow yshift=-0.2mm, shadow blur radius=0.7mm, shadow opacity=12}},
+  card/.style={fill=white, rounded corners=1.4mm, soft},
+  panel/.style={rounded corners=2.4mm, fill=canvas},
+  title/.style={anchor=west, font=\fTitle, text=ink},
+  txt/.style={font=\fText, text=ink},
+  note/.style={font=\fText, text=grey},
+  pill/.style={rounded corners=1.8mm, fill=orangeF, text=ink, font=\fText, inner sep=0.7mm, align=center},
+  tag/.style={font=\fText, text=ink, fill=white, fill opacity=0.9, text opacity=1, rounded corners=0.9mm, inner sep=0.8mm},
+  capt/.style={font=\fText, text=grey, anchor=north},
+  flow/.style={->, line width=0.6pt, draw=grey},
 }
 % rounded-corner image: \rimg{name}{(north west)}{width mm}{height mm}{file}
-\newcommand{\rimg}[5]{\node[anchor=north west, inner sep=0, minimum width=#3mm, minimum height=#4mm,
-  rounded corners=1.2mm, soft, path picture={\node[inner sep=0, anchor=center] at (path picture bounding box.center)
-  {\includegraphics[width=#3mm, height=#4mm]{#5}};}] (#1) at #2 {};}
+\providecommand{\U}{1}   % horizontal scale of a figure's x unit (images follow it)
+\newcommand{\rimg}[5]{\node[anchor=north west, inner sep=0, minimum width=\U*#3mm, minimum height=#4mm,
+  rounded corners=1.1mm, soft, path picture={\node[inner sep=0, anchor=center] at (path picture bounding box.center)
+  {\includegraphics[width=\U\dimexpr#3mm\relax, height=#4mm]{#5}};}] (#1) at #2 {};}

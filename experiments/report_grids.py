@@ -32,7 +32,7 @@ SESSION = config.CAPTURES / "20261130"              # designed-motion photos
 DEBLUR_BLOCKS = [[("merged_sweep", "roll_1-4_r0"), ("merged_sweep", "pan_1-15_r0"), ("20261130_150219", "roll_1-4_r0")],
                  [("merged_sweep", "mix6_1-8_r0"), ("20261130_150219", "pan_1-4_r0"), ("20261130_150219", "mix2_1-4_r0")]]
 DEBLUR_COLS = [("blurred", "Photo"), ("nafnet", "NAFNet"), ("box_model", "Ours (A)"), ("ours", "Ours (B)"), ("sharp", "At rest")]
-TILE_WIDTH = r"0.0968\textwidth"                    # ten tiles across the page
+TILE_WIDTH = r"0.088\textwidth"                     # ten tiles across the page, plus two label columns
 
 # bokeh: capture stem -> output name; all cropped to the same window around the fairy lights
 BOKEH = {"150836_901_still_f22": "f22", "151029_232_still_f2p8": "f2p8",
@@ -54,27 +54,27 @@ def setup():
 def deblur():
     rows = {(r["session"], r["tag"]): r for r in json.load(open(config.result("mb_real_deblur.json")))["rows"]}
     out = config.FIG / "deblur"; out.mkdir(parents=True, exist_ok=True)
-    tex = [r"\setlength{\tabcolsep}{0.6pt}\renewcommand{\arraystretch}{0.6}",
-           r"\begin{tabular}{ccccc@{\hspace{5pt}}ccccc}",
-           " & ".join([r"\scriptsize\textbf{" + n + "}" for _, n in DEBLUR_COLS] * 2) + r"\\"]
+    # labels as in the plots: \figttl (7 pt bold) and \figtxt (6.5 pt), both defined in the report's preamble
+    tex = [r"\setlength{\tabcolsep}{0.6pt}\renewcommand{\arraystretch}{0.9}",
+           r"\begin{tabular}{@{}l@{\hspace{2pt}}ccccc@{\hspace{6pt}}l@{\hspace{2pt}}ccccc@{}}",
+           " & ".join(([""] + [r"\figttl{" + n + "}" for _, n in DEBLUR_COLS]) * 2) + r"\\"]
     for i in range(3):
         imgs, labels = [], []
         for block in DEBLUR_BLOCKS:
             ses, tag = block[i]; r = rows[(ses, tag)]
             best = max(("blurred", "nafnet", "box_model", "ours"), key=lambda k: r["psnr_" + k])
             motion = tag.split("_")[0]; motion = "mixed" if motion.startswith("mix") else motion
+            imgs.append(r"\figtxt{\begin{tabular}[c]{@{}l@{}}" + motion + r"\\" + f"{round(r['blur_box_px'])}" + r"\,px\end{tabular}}")
+            labels.append("")
             for k, _ in DEBLUR_COLS:
                 name = f"{ses}_{tag}_{k}.jpg"
                 shutil.copy(GALLERY / f"deblur_{ses}_{tag}_{k}.jpg", out / name)
-                imgs.append(r"\includegraphics[width=" + TILE_WIDTH + "]{figures/deblur/" + name + "}")
+                imgs.append(r"\raisebox{-0.5\height}{\includegraphics[width=" + TILE_WIDTH + "]{figures/deblur/" + name + "}}")
                 if k == "sharp":
-                    labels.append(r"\tiny reference"); continue
+                    labels.append(r"\figtxt{reference}"); continue
                 t = f"{r['psnr_' + k]:.1f}/{r['ssim_' + k]:.2f}"
-                t = r"\textbf{" + t + "}" if k == best else t
-                if k == "blurred":
-                    t = f"{motion}, {round(r['blur_box_px'])}\\,px: " + t
-                labels.append(r"\tiny " + t)
-        tex += [" & ".join(imgs) + r"\\", " & ".join(labels) + r"\\[2pt]"]
+                labels.append(r"\figtxt{" + (r"\textbf{" + t + "}" if k == best else t) + "}")
+        tex += [" & ".join(imgs) + r"\\", " & ".join(labels) + r"\\[3pt]"]
     tex.append(r"\end{tabular}")
     (config.NUM / "mb_deblur_grid.tex").write_text("\n".join(tex) + "\n")
     print("wrote outputs/numbers/mb_deblur_grid.tex and outputs/figures/deblur/ (30 crops)")

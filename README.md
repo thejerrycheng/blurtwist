@@ -134,7 +134,7 @@ All scripts are in `experiments/`. An arrow means "run the first script, then th
 | Fig. 8 | real error vs. blur / shutter | `real_benchmark.py` → `real_stats.py` | `figures/mb_real_twist.pdf` |
 | Fig. 9 | estimate vs. robot, per component | `real_gt_scatter.py` | `figures/mb_real_gt_scatter.pdf` |
 | Fig. 10 | deblurring, 6 photos × 5 methods | `real_deblur.py` → `report_grids.py` | `figures/deblur/`, `numbers/mb_deblur_grid.tex` |
-| Fig. 11 | low-light burst | `real_burst.py` (needs full-res photos) | `figures/mb_real_burst_native.pdf` |
+| Fig. 11 | low-light burst (the report shows its five panels as a photo grid) | `real_burst.py` (needs full-res photos) | `figures/mb_real_burst_native.pdf` |
 | Fig. 12 | robot as an aperture (bokeh) | `report_grids.py`, `real_design.py` | `figures/bokeh/` |
 | Fig. 13 | why the bokeh comes out round | `real_orbit.py` | `figures/mb_real_orbit.pdf` |
 | Table 1 | real benchmark | `real_benchmark.py`, `real_stats.py`, `real_deblur.py` → `real_tables.py` | `numbers/mb_real_bench.tex` |
