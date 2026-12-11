@@ -126,8 +126,7 @@ All scripts are in `experiments/`. An arrow means "run the first script, then th
 
 | Report | Shows | Script | Output (`outputs/`) |
 |---|---|---|---|
-| Fig. 1, 2 | overview, method in three steps (drawn around real images) | `fig_hero.py` (needs LuaLaTeX) | `figures/mb_hero.pdf`, `mb_technique.pdf` |
-| Fig. 3 | the method on one real photo | `real_examples.py` → `real_method_figures.py` | `figures/mb_real_principle.pdf` |
+| Fig. 1, 2, 3 | overview, method, result on one real photo (drawn around real images) | `fig_hero.py` (needs LuaLaTeX) | `figures/mb_hero.pdf`, `mb_technique.pdf`, `mb_real_principle.pdf` |
 | Fig. 4 | robot depth + timing check | `real_depth_pair.py`, `real_sync.py` → `real_measure_figure.py` | `figures/mb_measure.pdf` |
 | Fig. 5 | hardware | `report_grids.py` | `figures/setup/` |
 | Fig. 6 | simulation | `sim_pilot.py` → `sim_report_figures.py` | `figures/mb_pilot.pdf` |
@@ -168,7 +167,7 @@ blurtwist/
 ├── outputs/                created when you run anything; never edited by hand
 ├── robot/                  the scripts that recorded the data on the real robot → robot/README.md
 ├── baselines/              how to re-run the learned baselines (their outputs are already in data/) → baselines/README.md
-├── figures_src/            TikZ sources of Figs. 1-2 and make_assets.py, which prepares their images
+├── figures_src/            TikZ sources of Figs. 1-3 and make_assets.py, which prepares their images
 └── docs/                   the report and poster (PDF); media/ holds the images and GIFs of this page
 ```
 

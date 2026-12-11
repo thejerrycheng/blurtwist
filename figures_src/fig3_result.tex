@@ -1,0 +1,26 @@
+% Fig. 3 (result on one real photo), single column: the blurred 1/8 s photo, and its measured streaks over the
+% streaks the robot's logged twist and depth predict. Same style as Figs. 1-2 (assets/style.tex).
+% Build: python experiments/fig_hero.py -> outputs/figures/mb_real_principle.pdf
+\documentclass[border=0.3mm]{standalone}
+\usepackage{fontspec}
+\setmainfont{Helvetica Neue}[BoldFont={Helvetica Neue Medium}, ItalicFont={Helvetica Neue Italic}]
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,shadows.blur}
+\input{assets/style.tex}
+\input{assets/numbers.tex}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm, line cap=round, line join=round, every node/.style={inner sep=0}]
+\fill[panel, rounded corners=2.2mm] (0,0) rectangle (84.5,-36.2);
+\rimg{a}{(1.6,-5.4)}{40}{26.7}{assets/photo.jpg}
+\rimg{b}{(42.9,-5.4)}{40}{26.7}{assets/photo_robot.jpg}
+\node[stage, font=\fHead] at (1.6,-2.7) {\bdg{a}\,Blurred photo, 1/8 s};
+\node[stage, font=\fHead] at (42.9,-2.7) {\bdg{b}\,Measured vs.\ robot};
+\node[anchor=west, font=\fLbl, text=label2] at (1.6,-34.0) {\ninl{} of \npatch{} patches kept};
+\node[anchor=east, font=\fLbl, text=label] at (82.9,-34.0)
+  {\tikz[baseline=-0.6ex]\draw[orangeL, line width=1pt] (0,0) -- (2.2,0);\,measured\quad
+   \tikz[baseline=-0.6ex]{\draw[label2, line width=1.9pt] (0,0) -- (2.2,0); \draw[white, line width=1.2pt] (0,0) -- (2.2,0);}\,robot\quad error \errw\,°/s, \errv\,mm/s};
+\end{tikzpicture}
+\end{document}

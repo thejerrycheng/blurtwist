@@ -70,7 +70,7 @@ for i in range(len(o)):
     ax.plot(*np.c_[c - o[i, 2:4] / 2, c + o[i, 2:4] / 2], color=OURS if inl[i] else "#B45B52", lw=0.9, solid_capstyle="round")
 ax.set_xlim(0, P.W); ax.set_ylim(P.H, 0); ax.axis("off")
 ax.set_title("(a) simulated frame, 1/30 s")
-for j, (key, lab, unit_, true) in enumerate([("ew", "(b) angular", "deg/s", np.rad2deg(P.W_MAG)), ("ev", "(c) linear", "mm/s", 1e3 * P.V_MAG)]):
+for j, (key, lab, unit_, true) in enumerate([("ew", "(b) rotation", "°/s", np.rad2deg(P.W_MAG)), ("ev", "(c) translation", "mm/s", 1e3 * P.V_MAG)]):
     a = pax[j]
     for name, colr, lab2, mk in [("rot", BASE, "rotation only", "s"), ("full", OURS, "BlurTwist", "o")]:
         if key == "ev" and name == "rot":

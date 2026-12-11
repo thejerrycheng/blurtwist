@@ -110,7 +110,7 @@ def main():
     gs = fig.add_gridspec(1, len(show) + 1, width_ratios=[1] * len(show) + [1.35], wspace=0.06, left=0.004, right=0.995, top=0.86, bottom=0.22)
     for i, N in enumerate(show):
         a = fig.add_subplot(gs[i]); a.imshow(np.asarray(Image.open(PA / f"ap_f{str(N).replace('.', 'p')}.jpg"))[20:320, 430:830] if replot else P.tonemap(shots[N][20:320, 430:830]), interpolation="nearest"); a.axis("off")
-        a.set_title(f"({'abcd'[i]}) f/{N:g}", fontsize=8, loc="left", pad=2)
+        a.set_title(f"({'abcd'[i]}) f/{N:g}", loc="left", pad=2)
     a = fig.add_subplot(gs[-1])
     xs = np.arange(len(FNUM) + 1)
     for key, lab in [("ew", "angular (deg/s)")]:

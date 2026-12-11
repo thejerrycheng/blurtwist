@@ -161,16 +161,16 @@ def main() -> int:
                        "IaP": f"{q['p_ew']:.0e}".replace("e-0", "e-").replace("e-", r"\times10^{-") + "}"})
     config.write_macros(config.NUM / "mb_real_numbers.tex", macros, "experiments/real_stats.py")
 
-    # figure: (a) error vs predicted blur length, stereo vs plane; (b) error by shutter; (c) aperture ladder
+    # figure (one column): (a) error vs predicted blur length, stereo vs plane; (b) error by shutter
     mb_style.apply()
-    fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.1), gridspec_kw=dict(width_ratios=[1.25, 1, 1]))
+    fig, axs = plt.subplots(1, 2, figsize=(mb_style.COL_W, 1.85), gridspec_kw=dict(width_ratios=[1.15, 1]))
     a0 = axs[0]
     b_ = np.array([r["blur_px"] for r in rows]); e_ = np.array([r["full"]["ew"] for r in rows])
     a0.axvspan(LO, HI, color="0.93", lw=0)
     if by_tag_pl:
         ep = np.array([by_tag_pl[jkey(r)]["full"]["ew"] if jkey(r) in by_tag_pl else np.nan for r in rows])
-        a0.plot(b_, ep, "s", ms=2.8, mfc="none", color=mb_style.MUTED, label="ours, one plane")
-    a0.plot(b_, e_, "o", ms=3.0, color=mb_style.OURS, label="ours, stereo depth")
+        a0.plot(b_, ep, "s", ms=2.0, mfc="none", mew=0.5, color=mb_style.MUTED, label="ours, one plane")
+    a0.plot(b_, e_, "o", ms=2.0, mew=0, color=mb_style.OURS, label="ours, stereo depth")
     ia_ = load_path(config.IAAI_JSON)
     if ia_:
         bi, ei = [], []
@@ -181,30 +181,22 @@ def main() -> int:
             gt = np.array(r["gt"]); est = np.r_[o["v"], o["w"]]
             e1, e2 = np.rad2deg(np.linalg.norm(est[3:] - gt[3:])), np.rad2deg(np.linalg.norm(-est[3:] - gt[3:]))
             bi.append(r["blur_px"]); ei.append(min(e1, e2))
-        a0.plot(bi, ei, "^", ms=2.6, mfc="none", color=mb_style.BASE, alpha=0.8, label="Image as an IMU")
-    a0.set_xscale("log"); a0.set_yscale("log"); a0.set_xlabel("predicted blur (px)", labelpad=1); a0.set_ylabel("angular error (deg/s)", labelpad=1)
-    a0.set_title("(a) error vs blur length", fontsize=8, loc="left", pad=3); a0.legend(fontsize=6.5, loc="upper right", borderpad=0.2, handlelength=1)
+        a0.plot(bi, ei, "^", ms=2.0, mfc="none", mew=0.5, color=mb_style.BASE, label="Image as an IMU")
+    a0.set_xscale("log"); a0.set_yscale("log"); a0.set_xlabel("predicted blur (px)", labelpad=1); a0.set_ylabel("rotation error (°/s)", labelpad=1)
+    a0.set_title("(a) vs. blur length", loc="left", pad=3)
+    fig.legend(*a0.get_legend_handles_labels(), loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), handlelength=1, handletextpad=0.3, columnspacing=1.2)
     a1 = axs[1]
     shs = list(res["by_shutter"])
     for i, sh in enumerate(shs):
         v = [r["full"]["ew"] for r in rows if r["shutter"] == sh]
-        a1.plot(np.full(len(v), i) + RNG.uniform(-0.15, 0.15, len(v)), v, "o", ms=2.2, color=mb_style.OURS, alpha=0.6)
+        a1.plot(np.full(len(v), i) + RNG.uniform(-0.15, 0.15, len(v)), v, "o", ms=2.0, mew=0, color=mb_style.OURS, alpha=0.7)
         m, lo, hi = res["by_shutter"][sh]["ew"]
-        a1.errorbar(i + 0.3, m, yerr=[[m - lo], [hi - m]], fmt="_", color=mb_style.INK, ms=8, capsize=2, lw=0.9)
+        a1.errorbar(i + 0.3, m, yerr=[[m - lo], [hi - m]], fmt="_", color=mb_style.INK, ms=6, capsize=1.5, lw=0.8)
     a1.set_yscale("log"); a1.set_xticks(range(len(shs))); a1.set_xticklabels(shs, fontsize=6.5); a1.set_xlabel("shutter (s)", labelpad=1)
-    a1.set_title("(b) by shutter, median + 95% CI", fontsize=8, loc="left", pad=3)
-    a2 = axs[2]
-    if ap:
-        A = sorted(res["aperture"], key=lambda r: float(r["f"]))
-        x = [float(r["f"]) for r in A]
-        a2.plot(x, [r["ew"] for r in A], "o-", color=mb_style.OURS, ms=3, lw=1, label="6-DoF")
-        a2.plot(x, [r["ew_rot"] for r in A], "s--", color=mb_style.MUTED, ms=2.8, mfc="none", lw=0.9, label="rotation only")
-        a2.set_xscale("log"); a2.set_xticks(x); a2.set_xticklabels([f"{v:g}" for v in x], fontsize=6.5); a2.minorticks_off()
-        a2.set_xlabel("f-number (pan, 1/15 s)", labelpad=1); a2.legend(fontsize=6.5, borderpad=0.2, handlelength=1)
-    a2.set_title("(c) aperture", fontsize=8, loc="left", pad=3)
+    a1.set_title("(b) by shutter", loc="left", pad=3)
     for ax in axs:
         ax.tick_params(length=2, pad=1.5)
-    fig.tight_layout(pad=0.3, w_pad=0.8)
+    fig.tight_layout(pad=0.2, w_pad=0.6, rect=(0, 0, 1, 0.9))
     fig.savefig(config.FIG / "mb_real_twist.pdf", dpi=300); plt.close(fig)
     print("wrote outputs/results/mb_real_stats.json, outputs/numbers/mb_real_numbers.tex, outputs/figures/mb_real_twist.pdf")
     return 0

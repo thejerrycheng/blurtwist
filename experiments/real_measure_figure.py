@@ -26,7 +26,7 @@ WIN_MS = 60.0
 
 
 def label(ax, t):
-    ax.set_title(t, loc="left", pad=2.5, fontsize=8)
+    ax.set_title(t, loc="left", pad=2.5)
 
 
 def main() -> int:

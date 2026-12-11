@@ -21,7 +21,7 @@ from blurtwist.real import SENSOR_MM, WW, estimate, load_linear, log_twist, set_
 
 OUT = Path(__file__).resolve().parent / "assets"
 TRIAL = config.CAPTURES / "blur" / "all_motion" / "145927_mix5_1-8_r0.json"
-ORANGE, GREY = (255, 149, 0), (235, 235, 235)
+ORANGE, GREY = (230, 159, 0), (225, 225, 225)       # Okabe-Ito orange, as in the plots (blurtwist/style.py)
 
 
 def disp(x):
@@ -60,6 +60,16 @@ def main() -> int:
             c, v = np.array([o[i, 0] + P.CX, o[i, 1] + P.CY]), o[i, 2:4] / 2
             d.line([tuple(c - v), tuple(c + v)], fill=ORANGE if inl[i] else GREY, width=7, joint="curve")
         im.save(OUT / name, quality=88)
+    # result: measured streaks (orange) over the streaks the robot's twist and depth predict (white)
+    pr = rec["tau"] * P.jac(o[:, 0], o[:, 1], o[:, 4]) @ gt
+    im = Image.fromarray(disp(img)); d = ImageDraw.Draw(im)
+    for i in np.flatnonzero(inl):
+        c = np.array([o[i, 0] + P.CX, o[i, 1] + P.CY])
+        d.line([tuple(c - pr[i] / 2), tuple(c + pr[i] / 2)], fill=(255, 255, 255), width=17, joint="curve")
+    for i in np.flatnonzero(inl):
+        c, v = np.array([o[i, 0] + P.CX, o[i, 1] + P.CY]), o[i, 2:4] / 2
+        d.line([tuple(c - v), tuple(c + v)], fill=ORANGE, width=8, joint="curve")
+    im.save(OUT / "photo_robot.jpg", quality=88)
 
     # one confident patch (bright, textured, inlier), at the pyramid scale it was measured at, and its cepstrum
     lum = np.array([img[max(int(q[1] + P.CY) - 32, 0):int(q[1] + P.CY) + 32, max(int(q[0] + P.CX) - 32, 0):int(q[0] + P.CX) + 32].mean() for q in o])

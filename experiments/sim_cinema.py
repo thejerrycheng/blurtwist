@@ -241,7 +241,7 @@ def strip_fig(panels, plot, fn, gain=2.5):
     gs = fig.add_gridspec(1, len(panels) + 1, width_ratios=[1] * len(panels) + [1.25], wspace=0.06, left=0.004, right=0.995, top=0.88, bottom=0.2)
     for i, (ttl, im) in enumerate(panels):
         a = fig.add_subplot(gs[i]); a.imshow(P.tonemap(im[CROP], gain), interpolation="nearest"); a.axis("off")
-        a.set_title(ttl, fontsize=8, loc="left", pad=2)
+        a.set_title(ttl, loc="left", pad=2)
     a = fig.add_subplot(gs[-1]); plot(a); a.tick_params(length=2, pad=1.5)
     pos = a.get_position(); a.set_position([pos.x0 + 0.055, pos.y0, pos.width - 0.055, pos.height])
     fig.savefig(OUT / fn, dpi=300); plt.close(fig)

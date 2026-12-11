@@ -8,5 +8,5 @@ Modules
   kinematics  Franka FR3 forward kinematics and Jacobian (URDF)
   imaging     metrics, warping, reference matching, HDR+-style tile alignment
   deblur      non-blind deblurring with the robot's executed blur (Richardson-Lucy + TV)
-  style, fonts  figure style
+  style       one plot style for every figure
 """

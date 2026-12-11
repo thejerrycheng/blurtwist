@@ -105,7 +105,7 @@ def burst_native(a) -> int:
     axs = [fig.add_axes([i * (pw + gap) / 7.0, 0, pw / 7.0, ph / (ph + 0.2)]) for i in range(5)]
     for ax, (im, t) in zip(axs, [(ref, f"(a) 1 frame, {b['shutter']} s"), (m_img, "(b) global shift"), (m_hdr, "(c) HDR+ tiles"),
                                  (m_rob, "(d) ours: robot poses"), (Ct, f"(e) 1 frame, {b['clean_shutter']} s")]):
-        ax.imshow(tm(show(im))[zy:zy + zh, zx:zx + zw]); ax.set_title(t, fontsize=8, loc="left", pad=2); ax.axis("off")
+        ax.imshow(tm(show(im))[zy:zy + zh, zx:zx + zw]); ax.set_title(t, loc="left", pad=2); ax.axis("off")
     fig.savefig(config.FIG / f"mb_real_burst_native{a.suffix}.pdf", dpi=300); plt.close(fig)
     print(f"wrote outputs/results/mb_real_show_burst_native{a.suffix}.json, outputs/figures/mb_real_burst_native{a.suffix}.pdf")
     return 0

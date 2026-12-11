@@ -142,7 +142,7 @@ def main() -> int:
             ax_.plot(tr, er, "s", color=mb_style.MUTED, ms=3, mfc="none", label="rotation only")
         ax_.set_xlim(0, hi_); ax_.set_ylim(0, hi_)
         ax_.set_xlabel(f"robot log ({unit})", labelpad=1); ax_.set_ylabel(f"from the blur ({unit})", labelpad=1)
-        ax_.set_title(("(b) angular speed" if part.start == 3 else "(c) linear speed"), fontsize=8, loc="left", pad=3)
+        ax_.set_title(("(b) angular speed" if part.start == 3 else "(c) linear speed"), loc="left", pad=3)
         ax_.tick_params(length=2, pad=1.5); ax_.legend(fontsize=6.5, loc="upper left", borderpad=0.1, labelspacing=0.2, handlelength=1.2)
     fig.tight_layout(pad=0.3, w_pad=0.8)
     fig.savefig(config.FIG / f"{name}.pdf", dpi=300); plt.close(fig)

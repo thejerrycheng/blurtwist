@@ -127,19 +127,25 @@ def main() -> int:
               + (f" | radius exec {o['exec_mean_radius_mm']:.1f} vs cmd {o['cmd_mean_radius_mm']:.1f} mm, at rest after {o['r_end_mm']:.1f}" + f" | tracking RMS {o['track_rms_mm']:.2f} mm, max {o['track_max_mm']:.2f} mm, mean radius {o['exec_mean_radius_mm']:.1f} mm" if "track_rms_mm" in o else ""))
     json.dump(res, open(config.RES / "mb_real_orbit.json", "w"), indent=1)
 
-    fig, axs = plt.subplots(2, 2, figsize=(3.4, 3.7)); axs = axs.ravel()
+    # one row at column width: the camera-centre path of each shot (colour: speed) over the commanded outline
+    fig, axs = plt.subplots(1, 4, figsize=(mb_style.COL_W, 1.22), gridspec_kw=dict(wspace=0.08))
+    lim = max(max(np.abs(c[2]).max(), np.abs(c[4]).max() if c[4] is not None else 0) for c in curves) * 1.08
     for ax, (name, pe, ue, sp, cmd, o) in zip(axs, curves):
         if cmd is not None:
-            ax.plot(cmd[:, 0], cmd[:, 1], color=mb_style.INK, lw=0.7, ls="--", label="commanded")
-        sc = ax.scatter(ue[:-1, 0], ue[:-1, 1], c=sp, s=2, cmap="viridis", lw=0, vmin=0, vmax=60)
-        ax.plot(*ue[0], "o", ms=3, color=mb_style.OURS); ax.plot(*ue[-1], "s", ms=3, color=mb_style.OURS)
-        ax.set_aspect("equal"); ax.invert_yaxis(); ax.tick_params(length=2, pad=1, labelsize=5.5)
-        ax.set_title(f"{name}\nlap {100 * o['lap_cover']:.0f}%, offset {o['offset_ms']:+.0f} ms", fontsize=6.5, pad=2)
-        ax.set_xlabel("u (mm)", fontsize=6, labelpad=1)
-    axs[0].set_ylabel("v (mm)", fontsize=6, labelpad=1); axs[2].set_ylabel("v (mm)", fontsize=6, labelpad=1)
-    cb = fig.colorbar(sc, ax=axs, fraction=0.03, pad=0.02); cb.set_label("speed (mm/s)", fontsize=6); cb.ax.tick_params(labelsize=5.5, length=2)
-    axs[0].legend(fontsize=5.5, frameon=False, loc="lower left", handlelength=1.5)
-    fig.savefig(config.FIG / "mb_real_orbit.pdf", bbox_inches="tight")
+            ax.plot(cmd[:, 0], cmd[:, 1], color=mb_style.INK, lw=0.6, ls=(0, (2.5, 1.5)), label="commanded")
+        sc = ax.scatter(ue[:-1, 0], ue[:-1, 1], c=sp, s=1.6, cmap="viridis", lw=0, vmin=0, vmax=60, label="executed")
+        ax.set_aspect("equal"); ax.set_xlim(-lim, lim); ax.set_ylim(lim, -lim); ax.grid(False)
+        ax.set_xticks([-15, 0, 15]); ax.set_yticks([-15, 0, 15])
+        ax.set_title(name.replace(" (2 s, first session)", ", 2 s"), loc="center", pad=2)
+        ax.set_xlabel("$u$ (mm)", labelpad=1)
+        if ax is not axs[0]:
+            ax.set_yticklabels([])
+    axs[0].set_ylabel("$v$ (mm)", labelpad=1)
+    cax = fig.add_axes([0.912, 0.30, 0.012, 0.48])
+    cb = fig.colorbar(sc, cax=cax); cb.set_label("speed (mm/s)", labelpad=1.5); cb.outline.set_linewidth(0.4)
+    cb.ax.tick_params(length=1.5, pad=1); cb.set_ticks([0, 30, 60])
+    fig.subplots_adjust(left=0.115, right=0.9, bottom=0.27, top=0.86)
+    fig.savefig(config.FIG / "mb_real_orbit.pdf")
     plt.close(fig)
 
     fg = [o for o in res if o["in_figure"]]

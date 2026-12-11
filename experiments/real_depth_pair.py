@@ -95,10 +95,10 @@ def main() -> int:
 
     mb_style.apply()
     fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.5))
-    axs[0].imshow(g0, cmap="gray"); axs[0].set_title("(a) sharp photo at the centre pose", fontsize=8, loc="left", pad=3)
+    axs[0].imshow(g0, cmap="gray"); axs[0].set_title("(a) sharp photo at the centre pose", loc="left", pad=3)
     lo, hi = float(q[0]) * 0.9, float(q[-1]) * 1.1
     im = axs[1].imshow(np.where(okc, zc, np.nan), cmap="viridis_r", vmin=lo, vmax=hi)
-    axs[1].set_title(f"(b) depth from the robot's {1e3 * b:.0f} mm truck pair (trusted pixels)", fontsize=8, loc="left", pad=3)
+    axs[1].set_title(f"(b) depth from the robot's {1e3 * b:.0f} mm truck pair (trusted pixels)", loc="left", pad=3)
     for ax in axs:
         ax.axis("off")
     cb = fig.colorbar(im, ax=axs[1], fraction=0.035, pad=0.02); cb.set_label("Z (m)", labelpad=2); cb.ax.tick_params(length=2, pad=1.5)

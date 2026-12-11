@@ -1,13 +1,11 @@
 """Paper figures of the method on real photos and the per-condition breakdown table:
 
-  mb_real_principle.pdf   Fig. "The method on one real photo": a blurred 1/8 s frame and its per-patch blur vectors
-                          (cepstrum, blue) over the streaks the robot log predicts (white);
   mb_real_moves.pdf       Fig. "real moves": six camera motions read from real frames, with each frame's twist error;
   mb_real_breakdown.tex   Table "breakdown": twist errors by motion, direction, speed and shutter, ours vs Image as an IMU.
 
     python experiments/real_method_figures.py
 Inputs: outputs/assets (experiments/real_examples.py), mb_real_stats.json (experiments/real_stats.py).
-Outputs: outputs/figures/{mb_real_principle,mb_real_moves}.pdf, outputs/numbers/mb_real_breakdown.tex.
+Outputs: outputs/figures/mb_real_moves.pdf, outputs/numbers/mb_real_breakdown.tex.
 """
 import json
 import sys
@@ -24,19 +22,6 @@ from blurtwist import config, style as mb_style  # noqa: E402
 A, F = config.ASSETS, config.FIG
 
 
-def principle():
-    """Fig. "real principle": (a) a blurred 1/8 s frame, (b) its blur vectors (blue) over the robot's (white)."""
-    RI = json.load(open(A / "real_info.json"))
-    mb_style.apply()
-    a, b = Image.open(A / "real_blur.jpg"), Image.open(A / "real_vectors.jpg")
-    W, gap, top = 3.4, 0.05, 0.19
-    pw = (W - gap) / 2; ph = pw * a.size[1] / a.size[0]
-    fig = plt.figure(figsize=(W, ph + top)); H = fig.get_figheight()
-    for i, (im, t) in enumerate(((a, f"(a) real photo, {RI['shutter']} s"), (b, "(b) streaks vs robot"))):
-        ax = fig.add_axes([i * (pw + gap) / W, 0, pw / W, ph / H]); ax.imshow(im); ax.axis("off"); ax.set_title(t)
-    fig.savefig(F / "mb_real_principle.pdf", dpi=400); plt.close(fig)
-
-
 def extra():
     mb_style.apply(); plt.rcParams.update({"axes.grid": False, "mathtext.fontset": "custom", "mathtext.rm": "Helvetica", "mathtext.it": "Helvetica:italic", "mathtext.bf": "Helvetica:bold", "mathtext.bfit": "Helvetica:bold:italic", "mathtext.sf": "Helvetica"})  # Helvetica math in the diagrams
     # Fig. "real moves": reading the move on real frames, six motions
@@ -45,7 +30,7 @@ def extra():
     fig, axs = plt.subplots(2, 3, figsize=(7.0, 2 * _ph + 0.42), gridspec_kw=dict(wspace=0.03, hspace=0.12))
     for i, (a, m) in enumerate(zip(axs.ravel(), MI)):
         a.imshow(Image.open(A / "real" / m["file"])); a.axis("off")
-        a.set_title(f"({chr(97 + i)}) {m['label']}, {m['shutter']} s", fontsize=8, loc="left", pad=2)
+        a.set_title(f"({chr(97 + i)}) {m['label']}, {m['shutter']} s", loc="left", pad=2)
         a.text(0.02, 0.04, f"error {m['ew']:.2f}°/s, {m['ev']:.0f} mm/s", transform=a.transAxes, fontsize=7, color="white",
                bbox=dict(boxstyle="round,pad=0.25", fc="black", alpha=0.6, lw=0))
     fig.subplots_adjust(left=0.0, right=1.0, top=1 - 0.2 / (2 * _ph + 0.42), bottom=0.0); fig.savefig(F / "mb_real_moves.pdf", dpi=300); plt.close(fig)
@@ -73,6 +58,5 @@ def extra():
 
 
 if __name__ == "__main__":
-    principle()
     extra()
-    print("wrote outputs/figures/{mb_real_principle,mb_real_moves}.pdf, outputs/numbers/mb_real_breakdown.tex")
+    print("wrote outputs/figures/mb_real_moves.pdf, outputs/numbers/mb_real_breakdown.tex")

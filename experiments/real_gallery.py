@@ -38,7 +38,7 @@ def main():
         chosen.append((r, label))
     mb_style.apply()
     n = len(chosen); nc = 3; nr = (n + nc - 1) // nc
-    fig, axs = plt.subplots(nr, 2 * nc, figsize=(7.0, 1.18 * nr + 0.32), gridspec_kw=dict(width_ratios=[1.35, 1] * nc, wspace=0.10, hspace=0.38))
+    fig, axs = plt.subplots(nr, 2 * nc, figsize=(5.6, 1.0 * nr + 0.3), gridspec_kw=dict(width_ratios=[1.35, 1] * nc, wspace=0.10, hspace=0.38))
     names = ["$v_x$", "$v_y$", "$v_z$", r"$\omega_x$", r"$\omega_y$", r"$\omega_z$"]
     sc = np.r_[np.ones(3) * 1e3 / 150, np.ones(3) * np.rad2deg(1) / 15]
     for ax in axs.ravel(): ax.axis("off")
@@ -55,7 +55,7 @@ def main():
             c_ = np.array([o[k, 0] + P.CX, o[k, 1] + P.CY])
             ax.plot(*np.c_[c_ - pr[k] / 2, c_ + pr[k] / 2], color="w", lw=1.1, solid_capstyle="round", alpha=0.9)
             ax.plot(*np.c_[c_ - o[k, 2:4] / 2, c_ + o[k, 2:4] / 2], color=mb_style.OURS, lw=0.6, solid_capstyle="round")
-        ax.set_title(f"({chr(97 + i)}) {label}, {r['shutter']} s", fontsize=8, loc="left", pad=2)
+        ax.set_title(f"({chr(97 + i)}) {label}, {r['shutter']} s", loc="left", pad=2)
         ours = np.array(r["full"]["est"]); q = ia[r["jpg"]]; iaai = np.r_[q["v"], q["w"]]
         flip = lambda est: est if np.linalg.norm((est - gt) * sc) <= np.linalg.norm((-est - gt) * sc) else -est  # noqa: E731
         ours, iaai = flip(ours), flip(iaai)

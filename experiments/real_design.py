@@ -105,15 +105,15 @@ def main() -> int:
     big = (max(0, y0 - pad // 3), max(0, x0 - pad // 3), h + pad, w + pad)
     for j, (k, t) in enumerate([("still_f22", "(a) f/22, at rest"), ("orbit_circle", "(b) f/22 + circle"), ("orbit_heart", "(c) f/22 + heart"), ("orbit_star", "(d) f/22 + star")]):
         im = imgs[k][big[0]:big[0] + big[2], big[1]:big[1] + big[3], ::-1]
-        axs[0, j].imshow(im); axs[0, j].set_title(t, fontsize=8, loc="left", pad=2); axs[0, j].axis("off")
+        axs[0, j].imshow(im); axs[0, j].set_title(t, loc="left", pad=2); axs[0, j].axis("off")
     f2 = cv2.imread(str(find(C, "still_f2p8")))
     for j, (k, t) in enumerate([("ramp_sharp", "(e) at rest, 1/30 s"), ("ramp_pan_mid", "(f) 1/2 s, constant speed"), ("ramp_pan_start", "(g) 1/2 s, from rest")]):
         im = rm[k][B[0]:B[0] + B[2], B[1]:B[1] + B[3], ::-1]
-        axs[1, j].imshow(im); axs[1, j].set_title(t, fontsize=8, loc="left", pad=2); axs[1, j].axis("off")
+        axs[1, j].imshow(im); axs[1, j].set_title(t, loc="left", pad=2); axs[1, j].axis("off")
     if f2 is not None:
         sc = f2.shape[1] / W
         bb = [int(v * sc) for v in big]
-        axs[1, 3].imshow(f2[bb[0]:bb[0] + bb[2], bb[1]:bb[1] + bb[3], ::-1]); axs[1, 3].set_title("(h) f/2.8, the lens's widest", fontsize=8, loc="left", pad=2)
+        axs[1, 3].imshow(f2[bb[0]:bb[0] + bb[2], bb[1]:bb[1] + bb[3], ::-1]); axs[1, 3].set_title("(h) f/2.8, the lens's widest", loc="left", pad=2)
     axs[1, 3].axis("off")
 
     fig.tight_layout(pad=0.2, w_pad=0.3, h_pad=0.4)

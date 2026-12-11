@@ -254,7 +254,7 @@ def main() -> int:
     cols.append(("sharp", f"({'e' if 'nafnet' in sv else 'd'}) at rest, 1/30 s"))
     fig, axs = plt.subplots(1, len(cols), figsize=(7.0, 1.75))
     for ax, (k, t) in zip(axs, cols):
-        ax.imshow(lin_to_srgb(sv[k])); ax.set_title(t, fontsize=8, loc="left", pad=2); ax.axis("off")
+        ax.imshow(lin_to_srgb(sv[k])); ax.set_title(t, loc="left", pad=2); ax.axis("off")
         if k in ("blurred", "ours", "box_model", "nafnet"):
             ax.text(0.02, 0.03, f"{r0['psnr_' + k]:.1f} dB", transform=ax.transAxes, fontsize=6.5, color="w", bbox=dict(fc="k", alpha=0.5, lw=0, pad=1))
     fig.tight_layout(pad=0.2, w_pad=0.3)
