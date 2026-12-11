@@ -16,16 +16,13 @@ OURS, OURS_FILL = "#E69F00", "#FBE9C6"          # Okabe-Ito orange
 BASE, BASE_FILL = "#0072B2", "#D6E8F4"          # Okabe-Ito blue
 MUTED, MUTED_FILL = "#8C8C8C", "#EDEDED"
 ROBOT = "#000000"
-DEPTH_CMAP = "blurtwist_depth"                  # depth maps: near dark grey, far light grey (Figs. 1 and 4)
+DEPTH_CMAP = "viridis_r"                         # depth maps: near yellow, far dark blue (Figs. 1 and 3)
 
 
 def _register():
-    """Helvetica Bold / Oblique (matplotlib reads only face 0 of macOS's Helvetica.ttc) and the depth colour map."""
+    """Helvetica Bold / Oblique (matplotlib reads only face 0 of macOS's Helvetica.ttc)."""
     import os
-    from matplotlib import font_manager as fm, colormaps
-    from matplotlib.colors import LinearSegmentedColormap
-    if DEPTH_CMAP not in colormaps:
-        colormaps.register(LinearSegmentedColormap.from_list(DEPTH_CMAP, ["#2B2B2B", "#E4E4E4"]))
+    from matplotlib import font_manager as fm
     ttc = "/System/Library/Fonts/Helvetica.ttc"
     if not os.path.exists(ttc):
         return

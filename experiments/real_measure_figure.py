@@ -30,7 +30,8 @@ def label(ax, t):
 
 
 def main() -> int:
-    g0 = cv2.imread(str(config.result("depth_pair_centre.png")), cv2.IMREAD_COLOR)[..., ::-1]
+    cal = json.loads(config.CALIB.read_text())
+    g0 = cv2.imread(str(config.CAPTURES / cal["centre_jpg"]), cv2.IMREAD_COLOR)[..., ::-1]   # the centre photo, in colour
     zt = np.load(config.result("depth_pair_trusted.npy"))
     info = json.loads(config.result("depth_pair.json").read_text())
     rows = json.loads(config.result("mb_real_sync.json").read_text())["rows"]
