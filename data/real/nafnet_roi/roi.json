@@ -1,0 +1,9 @@
+{
+ "crop": [
+  455,
+  250,
+  270,
+  330
+ ],
+ "note": "NAFNet-GoPro-width32 outputs on the 1280 px working copies, cropped to the evaluated box region y0,x0,h,w"
+}

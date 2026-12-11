@@ -1,0 +1,66 @@
+{
+ "robot": "joe",
+ "q_c": [
+  1.5252302020144477,
+  -1.3396832532315461,
+  -1.7289270598594728,
+  -2.638058804274077,
+  0.0012528343717627712,
+  3.823539655269093,
+  -1.3868361587954066
+ ],
+ "move_s": 2.0,
+ "speed_scale": 1.0,
+ "F_T_CAM": [
+  [
+   6.123233995736766e-17,
+   -1.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.0,
+   6.123233995736766e-17,
+   0.0,
+   0.0
+  ],
+  [
+   -0.0,
+   0.0,
+   1.0,
+   0.062
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "args": {
+  "url": "https://127.0.0.1:8800",
+  "robot": "joe",
+  "twists": "pan,tilt,roll,truck,mix2,mix3",
+  "shutters": "1/4,5/10",
+  "reps": 1,
+  "speed_scale": 1.0,
+  "move_s": 2.0,
+  "plan_speed": 0.3,
+  "lead_s": 0.132,
+  "hi_addr": null,
+  "iso_at_30": 2000,
+  "min_clear_mm": 50.0,
+  "apertures": "",
+  "iso_aperture": 8.0,
+  "burst": 0,
+  "burst_shutter": "1/250",
+  "clean_shutter": "1/4",
+  "seed": 0,
+  "no_camera": false,
+  "sharp": true,
+  "dry": false,
+  "claim": false,
+  "force": true
+ },
+ "t": 1796068940.8636148
+}

@@ -1,0 +1,27 @@
+\begin{tabularx}{\linewidth}{@{}ll*{3}{Y}@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textbf{(a) 6-DoF twist from one frame}, 88 real frames with 5--35\,px of blur; median [95\% CI]} \\
+\rowcolor{applegray!20}\textbf{Method} & \textbf{Depth} & \textbf{$\bom$ error ($^\circ$/s)} & \textbf{$\mathbf v$ error (mm/s)} & \textbf{Direction ($^\circ$)} \\
+\midrule
+Image as an IMU~\cite{chen2025image} & learned & 7.78 [6.76, 8.61] & 133 [121, 144] & 49.2 \\
+Ours, rotation only~\cite{klein2005single} & -- & 2.67 [2.27, 3.05] & -- & -- \\
+Ours, one plane & calibrated & 5.54 [4.86, 7.28] & 88 [60, 102] & 35.2 \\
+\rowcolor{bestoverall}\textbf{Ours} & robot stereo & \textbf{1.37 [1.09, 1.61]} & \textbf{13 [9, 16]} & \textbf{6.5} \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{(b) Deblurring}, box region against the frame at rest; median PSNR (dB) / SSIM; frames by blur length} \\
+\rowcolor{applegray!20}\textbf{Method} & & \textbf{10--20\,px (n\,=\,14)} & \textbf{20--35\,px (n\,=\,7)} & \textbf{$>$35\,px (n\,=\,21)} \\
+\midrule
+Blurred input &  & 24.8 / 0.727 & 23.3 / 0.676 & \textbf{21.8} / \textbf{0.635} \\
+NAFNet~\cite{chen2022simple} (GoPro) & blind & 24.7 / \textbf{0.759} & 23.2 / 0.694 & 21.1 / 0.610 \\
+\rowcolor{bestoverall}\textbf{Ours (A)}, constant twist & robot & 24.9 / 0.739 & \textbf{24.1} / 0.709 & 21.3 / 0.571 \\
+\rowcolor{bestoverall}\textbf{Ours (B)}, logged path & robot & \textbf{24.9} / 0.753 & 23.9 / \textbf{0.712} & 21.7 / 0.599 \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{(c) Low-light burst}, 9 frames at 1/2000\,s, box region at full resolution against a 1/4\,s frame; PSNR (dB) / SSIM} \\
+\rowcolor{applegray!20}\textbf{Method} & \textbf{Alignment} & \textbf{Burst 1} & \textbf{Burst 2} & \\
+\midrule
+One frame & -- & 27.9 / 0.593 & 26.9 / 0.558 & \\
+Average & global shift & 30.1 / 0.832 & 29.2 / 0.810 & \\
+HDR+-style~\cite{hasinoff2016burst} & tiles & \textbf{30.4} / \textbf{0.850} & 28.9 / 0.811 & \\
+\rowcolor{bestoverall}\textbf{Ours} & robot poses + depth & \textbf{30.4} / 0.848 & \textbf{29.9} / \textbf{0.835} & \\
+\bottomrule
+\end{tabularx}

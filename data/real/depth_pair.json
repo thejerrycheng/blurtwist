@@ -1,0 +1,17 @@
+{
+ "valid_frac": 0.22293160860655736,
+ "z_percentiles_m": [
+  0.321,
+  0.431,
+  2.341,
+  2.98,
+  3.408
+ ],
+ "baseline_m": 0.04,
+ "f_px": 570.4735376044569,
+ "plane_z_m": 0.3446806547458533,
+ "disparity_px_median": 9.783569982060571,
+ "fb_median_px": 0.5010273456573486,
+ "truck_minus": "20261130/141703_113_calib_truckm.jpg",
+ "truck_plus": "20261130/141655_250_calib_truckp.jpg"
+}

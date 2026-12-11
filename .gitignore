@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+outputs/
+data/real/originals/
+baselines/.venv/
+baselines/nafnet/
+baselines/iaai/
+baselines/weights/
+.DS_Store
+MUJOCO_LOG.TXT
