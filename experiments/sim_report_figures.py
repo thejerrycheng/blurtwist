@@ -52,41 +52,44 @@ unit = lambda a: a / np.linalg.norm(a)  # noqa: E731
 TW = [np.r_[P.V_MAG * unit(rng.normal(size=3)), P.W_MAG * unit(rng.normal(size=3))] for _ in range(P.N_TWIST)]
 assert np.allclose(TW[0], D["xi"])
 
-OURS, BASE, INK = mb_style.OURS, mb_style.MUTED, mb_style.INK
+OURS, BASE, INK = mb_style.OURS, mb_style.MUTED, mb_style.INK          # BASE: the rotation-only reference
 EXP = P.EXPOSURES
 rr_ = lambda tau: [r for r in rows if abs(r["tau"] - tau) < 1e-9]
 bl = [float(np.median([r["blur_med"] for r in rr_(t)])) for t in EXP]
-# one column: the frame on top, the two sweeps below, all text at print size
-Wf = mb_style.COL_W; ih = Wf * P.H / P.W
-fig = plt.figure(figsize=(Wf, ih + 2.22)); Hf = fig.get_figheight()
-ax = fig.add_axes([0, (Hf - 0.20 - ih) / Hf, 1, ih / Hf])
-pax = [fig.add_axes([0.40 / Wf, 0.62 / Hf, 1.18 / Wf, 1.12 / Hf]), fig.add_axes([2.06 / Wf, 0.62 / Hf, 1.18 / Wf, 1.12 / Hf])]
+# one row at page width: the frame, then the two error sweeps on its right, all text at print size
+FW, FH = mb_style.PAGE_W, 1.78                        # figure (in)
+fw = 3.30; fh = fw * P.H / P.W                         # the frame
+fig = plt.figure(figsize=(FW, FH))
+bot, top = 0.30, FH - 0.20                            # plot area (in)
+ax = fig.add_axes([0, (top - fh) / FH, fw / FW, fh / FH])
+pax = [fig.add_axes([3.74 / FW, bot / FH, 1.30 / FW, (top - bot) / FH]), fig.add_axes([5.52 / FW, bot / FH, 1.33 / FW, (top - bot) / FH])]
 o, inl, xi0 = D["1/30|obs"], D["1/30|inl"], D["xi"]
 ax.imshow(P.tonemap(D["1/30|img"]), interpolation="lanczos")
 pr = (1 / 30) * P.jac(o[:, 0], o[:, 1], o[:, 4]) @ xi0
 for i in range(len(o)):
     c = np.array([o[i, 0] + P.CX, o[i, 1] + P.CY])
     ax.plot(*np.c_[c - pr[i] / 2, c + pr[i] / 2], color="w", lw=2.2, solid_capstyle="round", alpha=0.9)
-    ax.plot(*np.c_[c - o[i, 2:4] / 2, c + o[i, 2:4] / 2], color=OURS if inl[i] else "#B45B52", lw=0.9, solid_capstyle="round")
+    ax.plot(*np.c_[c - o[i, 2:4] / 2, c + o[i, 2:4] / 2], color=OURS if inl[i] else BASE, lw=0.9, solid_capstyle="round")
 ax.set_xlim(0, P.W); ax.set_ylim(P.H, 0); ax.axis("off")
-ax.set_title("(a) Simulated frame, 1/30 s")
-for j, (key, lab, unit_, true) in enumerate([("ew", "(b) Rotation", "°/s", np.rad2deg(P.W_MAG)), ("ev", "(c) Translation", "mm/s", 1e3 * P.V_MAG)]):
+ax.set_title("(a) Simulated frame, 1/30 s: measured (orange) over true streaks (white)")
+for j, (key, lab, unit_, true) in enumerate([("ew", "(b) Rotation error", "°/s", np.rad2deg(P.W_MAG)), ("ev", "(c) Translation error", "mm/s", 1e3 * P.V_MAG)]):
     a = pax[j]
-    for name, colr, lab2, mk in [("rot", BASE, "rotation only", "s"), ("full", OURS, "BlurTwist", "o")]:
+    a.axvspan(5, 35, color=mb_style.MUTED_FILL, lw=0, zorder=0)
+    a.axhline(true, color=INK, lw=0.7, ls=(0, (3, 2)), label="no-motion guess")
+    for name, colr, fill, lab2, mk in [("rot", BASE, mb_style.MUTED_FILL, "rotation only", "s"), ("full", OURS, mb_style.OURS_FILL, "BlurTwist", "o")]:
         if key == "ev" and name == "rot":
             continue
         q = np.array([np.percentile([r[name][key] for r in rr_(t)], [25, 50, 75]) for t in EXP])
-        a.fill_between(bl, q[:, 0], q[:, 2], color=colr, alpha=0.22, lw=0)
-        a.plot(bl, q[:, 1], color=colr, marker=mk, label=lab2, lw=1.4 if name == "full" else 1.0)
-    a.axhline(true, color=INK, lw=0.8, ls="--", label="true speed")
+        a.fill_between(bl, q[:, 0], q[:, 2], color=colr, alpha=0.18, lw=0)
+        a.plot(bl, q[:, 1], color=colr, marker=mk, ms=2.6, mew=0, label=lab2, lw=1.1)
     a.set_xscale("log"); a.set_yscale("log")
-    a.set_xlabel("median blur length (px)", labelpad=1); a.set_ylabel(f"error ({unit_})" + mb_style.DOWN, labelpad=1); a.set_xlabel("blur length (px)", labelpad=1)
+    a.set_xlabel("blur length (px)", labelpad=1); a.set_ylabel(f"median error ({unit_})", labelpad=1)
     a.set_title(lab, loc="left", pad=3); a.tick_params(length=2, pad=1.5, which="both")
     a.set_xticks([1, 3, 10, 30]); a.set_xticks([], minor=True)
     a.xaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g")); a.yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
     a.grid(True, which="major")
-    if j == 0:
-        h, l = a.get_legend_handles_labels()
-fig.legend(h, l, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=3, handlelength=1.6, columnspacing=1.2, borderpad=0.2)
+h, l = pax[0].get_legend_handles_labels()
+pax[1].legend(h, l, loc="upper right", handlelength=1.5, labelspacing=0.25, borderaxespad=0.2)
+pax[0].text(np.sqrt(5 * 35), 0.97, "usable", transform=pax[0].get_xaxis_transform(), ha="center", va="top", color=mb_style.GRIDTEXT)
 fig.savefig(config.FIG / "mb_pilot.pdf", dpi=300); plt.close(fig)
 print("wrote outputs/numbers/mb_table.tex, outputs/figures/mb_pilot.pdf")

@@ -129,7 +129,7 @@ All scripts are in `experiments/`. An arrow means "run the first script, then th
 | Fig. 1, 2 | overview; method and its result on one real photo (drawn around real images) | `fig_hero.py` (needs LuaLaTeX) | `figures/mb_hero.pdf`, `mb_technique.pdf` |
 | Fig. 3 | robot depth + timing check | `real_depth_pair.py`, `real_sync.py` → `real_measure_figure.py` | `figures/mb_measure.pdf` |
 | Fig. 4 | hardware | `report_grids.py` | `figures/setup/` |
-| Fig. 5 | simulation | `sim_pilot.py` → `sim_report_figures.py` | `figures/mb_pilot.pdf` |
+| Fig. 5 | simulation (one row: frame + error plots) | `sim_pilot.py` → `sim_report_figures.py` | `figures/mb_pilot.pdf` |
 | Fig. 6 | velocity per camera motion | `real_gallery.py` | `figures/mb_real_gallery.pdf` |
 | Fig. 7 | real error vs. blur / shutter | `real_benchmark.py` → `real_stats.py` | `figures/mb_real_twist.pdf` |
 | Fig. 8 | estimate vs. robot, per component | `real_gt_scatter.py` | `figures/mb_real_gt_scatter.pdf` |
