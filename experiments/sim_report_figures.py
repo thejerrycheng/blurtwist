@@ -56,40 +56,43 @@ OURS, BASE, INK = mb_style.OURS, mb_style.MUTED, mb_style.INK          # BASE: t
 EXP = P.EXPOSURES
 rr_ = lambda tau: [r for r in rows if abs(r["tau"] - tau) < 1e-9]
 bl = [float(np.median([r["blur_med"] for r in rr_(t)])) for t in EXP]
-# one row at page width: the frame, then the two error sweeps on its right, all text at print size
-FW, FH = mb_style.PAGE_W, 1.78                        # figure (in)
-fw = 3.30; fh = fw * P.H / P.W                         # the frame
+# one column: the frame (central crop) on the left, the two error sweeps stacked on its right, text at print size
+FW, FH = mb_style.COL_W, 2.30                         # figure (in)
+X0, X1 = 340, 940                                     # central crop of the frame (px): the chess set
+fw = 1.62; fh = fw * P.H / (X1 - X0)
 fig = plt.figure(figsize=(FW, FH))
-bot, top = 0.30, FH - 0.20                            # plot area (in)
-ax = fig.add_axes([0, (top - fh) / FH, fw / FW, fh / FH])
-pax = [fig.add_axes([3.74 / FW, bot / FH, 1.30 / FW, (top - bot) / FH]), fig.add_axes([5.52 / FW, bot / FH, 1.33 / FW, (top - bot) / FH])]
+ax = fig.add_axes([0, (FH - 0.19 - fh) / FH, fw / FW, fh / FH])
+px, pw, ph = 2.06, 1.20, 0.74                         # sweep panels: left, width, height (in)
+pax = [fig.add_axes([px / FW, 1.32 / FH, pw / FW, ph / FH]), fig.add_axes([px / FW, 0.31 / FH, pw / FW, ph / FH])]
 o, inl, xi0 = D["1/30|obs"], D["1/30|inl"], D["xi"]
 ax.imshow(P.tonemap(D["1/30|img"]), interpolation="lanczos")
 pr = (1 / 30) * P.jac(o[:, 0], o[:, 1], o[:, 4]) @ xi0
 for i in range(len(o)):
     c = np.array([o[i, 0] + P.CX, o[i, 1] + P.CY])
-    ax.plot(*np.c_[c - pr[i] / 2, c + pr[i] / 2], color="w", lw=2.2, solid_capstyle="round", alpha=0.9)
-    ax.plot(*np.c_[c - o[i, 2:4] / 2, c + o[i, 2:4] / 2], color=OURS if inl[i] else BASE, lw=0.9, solid_capstyle="round")
-ax.set_xlim(0, P.W); ax.set_ylim(P.H, 0); ax.axis("off")
-ax.set_title("(a) Simulated frame, 1/30 s: measured (orange) over true streaks (white)")
+    ax.plot(*np.c_[c - pr[i] / 2, c + pr[i] / 2], color="w", lw=2.0, solid_capstyle="round", alpha=0.9)
+    ax.plot(*np.c_[c - o[i, 2:4] / 2, c + o[i, 2:4] / 2], color=OURS if inl[i] else BASE, lw=1.0, solid_capstyle="round")
+ax.set_xlim(X0, X1); ax.set_ylim(P.H, 0); ax.axis("off")
+ax.set_title("(a) Simulated frame, 1/30 s")
 for j, (key, lab, unit_, true) in enumerate([("ew", "(b) Rotation error", "°/s", np.rad2deg(P.W_MAG)), ("ev", "(c) Translation error", "mm/s", 1e3 * P.V_MAG)]):
     a = pax[j]
     a.axvspan(5, 35, color=mb_style.MUTED_FILL, lw=0, zorder=0)
     a.axhline(true, color=INK, lw=0.7, ls=(0, (3, 2)), label="no-motion guess")
-    for name, colr, fill, lab2, mk in [("rot", BASE, mb_style.MUTED_FILL, "rotation only", "s"), ("full", OURS, mb_style.OURS_FILL, "BlurTwist", "o")]:
+    for name, colr, lab2, mk in [("rot", BASE, "rotation only", "s"), ("full", OURS, "BlurTwist", "o")]:
         if key == "ev" and name == "rot":
             continue
         q = np.array([np.percentile([r[name][key] for r in rr_(t)], [25, 50, 75]) for t in EXP])
         a.fill_between(bl, q[:, 0], q[:, 2], color=colr, alpha=0.18, lw=0)
-        a.plot(bl, q[:, 1], color=colr, marker=mk, ms=2.6, mew=0, label=lab2, lw=1.1)
-    a.set_xscale("log"); a.set_yscale("log")
-    a.set_xlabel("blur length (px)", labelpad=1); a.set_ylabel(f"median error ({unit_})", labelpad=1)
-    a.set_title(lab, loc="left", pad=3); a.tick_params(length=2, pad=1.5, which="both")
+        a.plot(bl, q[:, 1], color=colr, marker=mk, ms=2.4, mew=0, label=lab2, lw=1.1)
+    a.set_xscale("log"); a.set_yscale("log"); a.set_ylabel(unit_, labelpad=1)
+    a.set_title(lab, loc="left", pad=2); a.tick_params(length=2, pad=1.5, which="both")
     a.set_xticks([1, 3, 10, 30]); a.set_xticks([], minor=True)
     a.xaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g")); a.yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
     a.grid(True, which="major")
+pax[0].tick_params(labelbottom=False)
+pax[1].set_xlabel("blur length (px)", labelpad=1)
+pax[0].text(np.sqrt(5 * 35), 0.95, "usable", transform=pax[0].get_xaxis_transform(), ha="center", va="top", color=mb_style.GRIDTEXT)
+# legend in the space under the frame
 h, l = pax[0].get_legend_handles_labels()
-pax[1].legend(h, l, loc="upper right", handlelength=1.5, labelspacing=0.25, borderaxespad=0.2)
-pax[0].text(np.sqrt(5 * 35), 0.97, "usable", transform=pax[0].get_xaxis_transform(), ha="center", va="top", color=mb_style.GRIDTEXT)
+fig.legend(h[::-1], l[::-1], loc="upper left", bbox_to_anchor=(0.0, (FH - 0.26 - fh) / FH), handlelength=1.6, labelspacing=0.3, borderaxespad=0)
 fig.savefig(config.FIG / "mb_pilot.pdf", dpi=300); plt.close(fig)
 print("wrote outputs/numbers/mb_table.tex, outputs/figures/mb_pilot.pdf")
