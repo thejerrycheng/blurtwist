@@ -19,7 +19,7 @@ data/
 │   │   │   ├── 20261130_150219/             long exposures (1/4 s, 1/2 s)
 │   │   │   ├── 20261130_151206/             aperture ladder (f/2.8 ... f/22)
 │   │   │   ├── 20261130_150612/, _155603/   low-light bursts A and B
-│   │   │   └── 20261130_145927/             mixed moves (the example photo of Figs. 2-3)
+│   │   │   └── 20261130_145927/             mixed moves (the example photo of Figs. 1-2)
 │   │   └── show/                          bokeh orbits (circle, heart, star) and speed ramps
 │   ├── depth_pair.npy                     scene depth from the robot's own stereo pair (854 x 1280, metres)
 │   ├── depth_pair_trusted.npy             the same before hole filling (NaN = not trusted)
@@ -29,7 +29,7 @@ data/
 ├── assets/
 │   ├── franka_fr3/                        robot model for the simulation (MuJoCo Menagerie, Apache-2.0)
 │   ├── fr3_urdf/                          robot joints for the real arm's kinematics
-│   └── photos/                            photo of the rig and CAD render of the camera mount (Fig. 5)
+│   └── photos/                            photo of the rig and CAD render of the camera mount (Fig. 4)
 ├── results/                               the paper's intermediate results (JSON), used when a step was not re-run
 └── reference_numbers/                     the paper's numbers and tables (LaTeX), compared by scripts/compare_numbers.py
 ```
@@ -53,7 +53,7 @@ computed from the joint log in `blurtwist/real.py`.
 ## Not included
 
 * **Full-resolution photos** (7952 x 5304, about 0.6 GB). Only two parts need them:
-  - `experiments/real_burst.py` (Table 1c, Fig. 11);
+  - `experiments/real_burst.py` (Table 1c, Fig. 10);
   - the light-trace sizes in `experiments/real_design.py`.
 
   Without them, both scripts say so and the tables use the shipped results in `results/`. The photos are available

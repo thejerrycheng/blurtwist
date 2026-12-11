@@ -55,7 +55,7 @@ def main():
             c_ = np.array([o[k, 0] + P.CX, o[k, 1] + P.CY])
             ax.plot(*np.c_[c_ - pr[k] / 2, c_ + pr[k] / 2], color="w", lw=1.1, solid_capstyle="round", alpha=0.9)
             ax.plot(*np.c_[c_ - o[k, 2:4] / 2, c_ + o[k, 2:4] / 2], color=mb_style.OURS, lw=0.6, solid_capstyle="round")
-        ax.set_title(f"({chr(97 + i)}) {label}, {r['shutter']} s", loc="left", pad=2)
+        ax.set_title(f"({chr(97 + i)}) {label[0].upper() + label[1:]}, {r['shutter']} s", loc="left", pad=2)
         ours = np.array(r["full"]["est"]); q = ia[r["jpg"]]; iaai = np.r_[q["v"], q["w"]]
         flip = lambda est: est if np.linalg.norm((est - gt) * sc) <= np.linalg.norm((-est - gt) * sc) else -est  # noqa: E731
         ours, iaai = flip(ours), flip(iaai)

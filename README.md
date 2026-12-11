@@ -126,17 +126,17 @@ All scripts are in `experiments/`. An arrow means "run the first script, then th
 
 | Report | Shows | Script | Output (`outputs/`) |
 |---|---|---|---|
-| Fig. 1, 2, 3 | overview, method, result on one real photo (drawn around real images) | `fig_hero.py` (needs LuaLaTeX) | `figures/mb_hero.pdf`, `mb_technique.pdf`, `mb_real_principle.pdf` |
-| Fig. 4 | robot depth + timing check | `real_depth_pair.py`, `real_sync.py` → `real_measure_figure.py` | `figures/mb_measure.pdf` |
-| Fig. 5 | hardware | `report_grids.py` | `figures/setup/` |
-| Fig. 6 | simulation | `sim_pilot.py` → `sim_report_figures.py` | `figures/mb_pilot.pdf` |
-| Fig. 7 | velocity per camera motion | `real_gallery.py` | `figures/mb_real_gallery.pdf` |
-| Fig. 8 | real error vs. blur / shutter | `real_benchmark.py` → `real_stats.py` | `figures/mb_real_twist.pdf` |
-| Fig. 9 | estimate vs. robot, per component | `real_gt_scatter.py` | `figures/mb_real_gt_scatter.pdf` |
-| Fig. 10 | deblurring, 6 photos × 5 methods | `real_deblur.py` → `report_grids.py` | `figures/deblur/`, `numbers/mb_deblur_grid.tex` |
-| Fig. 11 | low-light burst (the report shows its five panels as a photo grid) | `real_burst.py` (needs full-res photos) | `figures/mb_real_burst_native.pdf` |
-| Fig. 12 | robot as an aperture (bokeh) | `report_grids.py`, `real_design.py` | `figures/bokeh/` |
-| Fig. 13 | why the bokeh comes out round | `real_orbit.py` | `figures/mb_real_orbit.pdf` |
+| Fig. 1, 2 | overview; method and its result on one real photo (drawn around real images) | `fig_hero.py` (needs LuaLaTeX) | `figures/mb_hero.pdf`, `mb_technique.pdf` |
+| Fig. 3 | robot depth + timing check | `real_depth_pair.py`, `real_sync.py` → `real_measure_figure.py` | `figures/mb_measure.pdf` |
+| Fig. 4 | hardware | `report_grids.py` | `figures/setup/` |
+| Fig. 5 | simulation | `sim_pilot.py` → `sim_report_figures.py` | `figures/mb_pilot.pdf` |
+| Fig. 6 | velocity per camera motion | `real_gallery.py` | `figures/mb_real_gallery.pdf` |
+| Fig. 7 | real error vs. blur / shutter | `real_benchmark.py` → `real_stats.py` | `figures/mb_real_twist.pdf` |
+| Fig. 8 | estimate vs. robot, per component | `real_gt_scatter.py` | `figures/mb_real_gt_scatter.pdf` |
+| Fig. 9 | deblurring, 6 photos × 5 methods | `real_deblur.py` → `report_grids.py` | `figures/deblur/`, `numbers/mb_deblur_grid.tex` |
+| Fig. 10 | low-light burst (the report shows its five panels as a photo grid) | `real_burst.py` (needs full-res photos) | `figures/mb_real_burst_native.pdf` |
+| Fig. 11 | robot as an aperture (bokeh) | `report_grids.py`, `real_design.py` | `figures/bokeh/` |
+| Fig. 12 | why the bokeh comes out round | `real_orbit.py` | `figures/mb_real_orbit.pdf` |
 | Table 1 | real benchmark | `real_benchmark.py`, `real_stats.py`, `real_deblur.py` → `real_tables.py` | `numbers/mb_real_bench.tex` |
 | Table 2 | simulation: what known motion buys | `sim_cinema.py`, `sim_design.py` | `numbers/mb_cinema_numbers.tex`, `mb_design_numbers.tex` |
 | Table 3 | simulation ablations | `sim_pilot.py`, `sim_validate.py`, `sim_aperture.py` | `numbers/mb_numbers.tex`, `mb_validate_numbers.tex`, `mb_aperture_numbers.tex` |
@@ -167,7 +167,7 @@ blurtwist/
 ├── outputs/                created when you run anything; never edited by hand
 ├── robot/                  the scripts that recorded the data on the real robot → robot/README.md
 ├── baselines/              how to re-run the learned baselines (their outputs are already in data/) → baselines/README.md
-├── figures_src/            TikZ sources of Figs. 1-3 and make_assets.py, which prepares their images
+├── figures_src/            TikZ sources of Figs. 1-2 and make_assets.py, which prepares their images
 └── docs/                   the report and poster (PDF); media/ holds the images and GIFs of this page
 ```
 

@@ -1,4 +1,4 @@
-"""Raster images used by the two drawn figures (Fig. 1 overview, Fig. 2 method), written to figures_src/assets/.
+"""Raster images used by the two drawn figures (Fig. 1 overview, Fig. 2 method and result), written to figures_src/assets/.
 
     python figures_src/make_assets.py
 
@@ -35,12 +35,13 @@ def main() -> int:
     w, h = rig.size
     rig.crop((0, int(0.04 * h), w, int(0.04 * h) + int(w * 0.75))).resize((800, 600), Image.LANCZOS).save(OUT / "rig.jpg", quality=88)
 
-    # robot stereo depth, coloured exactly as in Fig. 4 (viridis_r over the 0.9 x 5th to 1.1 x 95th percentile)
+    # robot stereo depth, shaded exactly as in Fig. 3 (style.DEPTH_CMAP over the 0.9 x 5th to 1.1 x 95th percentile)
     import matplotlib.cm as cm
     Z = np.load(config.DEPTH)
     q = json.loads((config.REAL / "depth_pair.json").read_text())["z_percentiles_m"]
     t = np.clip((Z - 0.9 * q[0]) / (1.1 * q[-1] - 0.9 * q[0]), 0, 1)
-    rgb = (255 * cm.viridis_r(t)[..., :3]).astype(np.uint8)
+    from blurtwist import style
+    rgb = (255 * cm.get_cmap(style.DEPTH_CMAP)(t)[..., :3]).astype(np.uint8)
     Image.fromarray(rgb).resize((640, 427), Image.LANCZOS).save(OUT / "depth.jpg", quality=88)
 
     # one real photo, its blur vectors (orange: inliers; light grey: rejected), the twist vs the robot's

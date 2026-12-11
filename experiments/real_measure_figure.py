@@ -30,29 +30,31 @@ def label(ax, t):
 
 
 def main() -> int:
-    g0 = cv2.imread(str(config.result("depth_pair_centre.png")), cv2.IMREAD_GRAYSCALE)
+    g0 = cv2.imread(str(config.result("depth_pair_centre.png")), cv2.IMREAD_COLOR)[..., ::-1]
     zt = np.load(config.result("depth_pair_trusted.npy"))
     info = json.loads(config.result("depth_pair.json").read_text())
     rows = json.loads(config.result("mb_real_sync.json").read_text())["rows"]
     mb_style.apply()
 
     W = mb_style.COL_W
-    h_img = (W - 0.42) / 2 * g0.shape[0] / g0.shape[1]
-    fig = plt.figure(figsize=(W, h_img + 2.07))
+    h_img = (W - 0.06) / 2 * g0.shape[0] / g0.shape[1]
+    fig = plt.figure(figsize=(W, h_img + 2.22))
     H = fig.get_figheight()
     fx, fy = (lambda v: v / W), (lambda v: v / H)
     top = H - 0.20
-    iw = (W - 0.42) / 2
+    iw = (W - 0.06) / 2
     a1 = fig.add_axes([0, fy(top - h_img), fx(iw), fy(h_img)])
     a2 = fig.add_axes([fx(iw + 0.06), fy(top - h_img), fx(iw), fy(h_img)])
-    cax = fig.add_axes([fx(2 * iw + 0.09), fy(top - h_img + 0.08), fx(0.05), fy(h_img - 0.16)])
-    a1.imshow(g0, cmap="gray"); label(a1, "(a) photo at rest")
+    cax = fig.add_axes([fx(iw + 0.06 + 0.12 * iw), fy(top - h_img - 0.13), fx(0.76 * iw), fy(0.045)])   # thin horizontal bar under (b)
+    a1.imshow(g0); label(a1, "(a) Scene at rest")
     q = info["z_percentiles_m"]
-    im = a2.imshow(zt, cmap="viridis_r", vmin=0.9 * q[0], vmax=1.1 * q[-1]); label(a2, "(b) depth, 40 mm pair")
+    im = a2.imshow(zt, cmap=mb_style.DEPTH_CMAP, vmin=0.9 * q[0], vmax=1.1 * q[-1]); label(a2, "(b) Depth, 40 mm pair")
     for ax in (a1, a2):
-        ax.axis("off")
-    cb = fig.colorbar(im, cax=cax); cb.outline.set_linewidth(0.4); cb.ax.tick_params(length=2, pad=1.5)
-    cb.set_label("Z (m)", labelpad=1)
+        ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
+        for sp in ax.spines.values():
+            sp.set_visible(True); sp.set_color(mb_style.GRID); sp.set_linewidth(0.5)
+    cb = fig.colorbar(im, cax=cax, orientation="horizontal"); cb.outline.set_visible(False); cb.ax.tick_params(length=1.5, pad=1)
+    cb.set_ticks([0.5, 1, 2, 3]); cb.ax.set_xticklabels(["0.5", "1", "2", "3 m"])
 
     ph = 1.30
     b3 = fig.add_axes([fx(0.36), fy(0.33), fx(1.20), fy(ph)])
@@ -65,7 +67,7 @@ def main() -> int:
     b3.axvline(0, color=mb_style.INK, lw=0.6, ls="--")
     b3.set_xlim(-300, 300); b3.set_xticks([-300, 0, 300])
     b3.set_xlabel("time offset (ms)", labelpad=1); b3.set_ylabel("gradient NCC", labelpad=1)
-    label(b3, "(c) match vs offset")
+    label(b3, "(c) Match vs. offset")
 
     tau = np.array([r["tau"] for r in rows]); d = np.array([r["delta_ms"] for r in rows])
     ok = np.abs(d) < WIN_MS
@@ -76,8 +78,8 @@ def main() -> int:
     b4.set_xticks([1 / 15, 1 / 8, 1 / 4, 1 / 2]); b4.set_xticklabels(["1/15", "1/8", "1/4", "1/2"]); b4.minorticks_off()
     b4.set_xlim(1 / 15 / 1.35, 1 / 2 * 1.35)
     b4.set_xlabel("exposure (s)", labelpad=1); b4.set_ylabel("best offset (ms)", labelpad=1)
-    b4.legend(loc="upper left", handletextpad=0.2, borderaxespad=0.2, labelspacing=0.2)
-    label(b4, "(d) best offset")
+    b4.legend(loc="center left", bbox_to_anchor=(0.0, 0.62), handletextpad=0.2, borderaxespad=0.2, labelspacing=0.2)
+    label(b4, "(d) Best offset")
     for ax in (b3, b4):
         ax.tick_params(length=2, pad=1.5)
 

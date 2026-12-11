@@ -1,5 +1,6 @@
-% Fig. 2 (method), column width: (a) measure: patch -> cepstrum dips at +-d | (b) model: each streak is a mix of six
-% motion fields, d_i = A_i xi | (c) solve: sign-free robust fit (kept orange, rejected grey).
+% Fig. 2 (method and result), column width. Top, the method: (a) measure: patch -> cepstrum dips at +-d |
+% (b) model: each streak is a mix of six motion fields, d_i = A_i xi | (c) solve: sign-free robust fit (kept orange,
+% rejected grey). Bottom, the result on one real photo: (d) the blurred 1/8 s photo, (e) measured vs. robot streaks.
 % Style: assets/style.tex. Build: python experiments/fig_hero.py -> outputs/figures/mb_technique.pdf
 \documentclass[border=0pt]{standalone}
 \usepackage{fontspec}
@@ -53,6 +54,20 @@
   {\tikz[baseline=-0.6ex]\draw[orangeL, line width=0.9pt] (0,0) -- (1.8,0);\,kept\quad\tikz[baseline=-0.6ex]\draw[grey, line width=0.9pt] (0,0) -- (1.8,0);\,rejected};
 \node[pill, minimum width=24.2mm, minimum height=6.8mm] at (70.8,-30.0) {sign-free RANSAC\\[0.2mm]+ Huber fit};
 \node[txt] at (70.8,-36.4) {$\to\ \symbfit{\xi}=(\mathbf v,\symbfit{\omega})$};
+
+% ------------------------------------------------------------------ result on one real photo
+\begin{scope}[yshift=-41.2mm]
+\fill[panel] (0,0) rectangle (84.4,-37.6);
+\node[title] at (1.5,-3.2)  {(d) Blurred photo, 1/8 s};
+\node[title] at (43.0,-3.2) {(e) Measured vs.\ robot};
+\rimg{ra}{(1.5,-6.4)}{39.9}{26.6}{assets/photo.jpg}
+\rimg{rb}{(43.0,-6.4)}{39.9}{26.6}{assets/photo_robot.jpg}
+\node[note, anchor=west] at (1.5,-35.3) {\ninl{} of \npatch{} patches kept};
+\node[txt, anchor=east] at (82.9,-35.3)
+  {\tikz[baseline=-0.6ex]\draw[orangeL, line width=1pt] (0,0) -- (2.2,0);\,measured\quad
+   \tikz[baseline=-0.6ex]{\draw[grey, line width=1.9pt] (0,0) -- (2.2,0); \draw[white, line width=1.1pt] (0,0) -- (2.2,0);}\,robot\quad
+   error \errw\,°/s, \errv\,mm/s};
+\end{scope}
 
 \draw[flow, line width=0.7pt] (27.1,-18.5) -- (28.5,-18.5);
 \draw[flow, line width=0.7pt] (55.7,-18.5) -- (57.1,-18.5);

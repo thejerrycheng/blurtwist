@@ -127,24 +127,22 @@ def main() -> int:
               + (f" | radius exec {o['exec_mean_radius_mm']:.1f} vs cmd {o['cmd_mean_radius_mm']:.1f} mm, at rest after {o['r_end_mm']:.1f}" + f" | tracking RMS {o['track_rms_mm']:.2f} mm, max {o['track_max_mm']:.2f} mm, mean radius {o['exec_mean_radius_mm']:.1f} mm" if "track_rms_mm" in o else ""))
     json.dump(res, open(config.RES / "mb_real_orbit.json", "w"), indent=1)
 
-    # one row at column width: the camera-centre path of each shot (colour: speed) over the commanded outline
-    fig, axs = plt.subplots(1, 4, figsize=(mb_style.COL_W, 1.22), gridspec_kw=dict(wspace=0.08))
+    # one row at column width: the executed camera-centre path of each shot over the commanded outline
+    fig, axs = plt.subplots(1, 4, figsize=(mb_style.COL_W, 1.30), gridspec_kw=dict(wspace=0.08))
     lim = max(max(np.abs(c[2]).max(), np.abs(c[4]).max() if c[4] is not None else 0) for c in curves) * 1.08
     for ax, (name, pe, ue, sp, cmd, o) in zip(axs, curves):
         if cmd is not None:
-            ax.plot(cmd[:, 0], cmd[:, 1], color=mb_style.INK, lw=0.6, ls=(0, (2.5, 1.5)), label="commanded")
-        sc = ax.scatter(ue[:-1, 0], ue[:-1, 1], c=sp, s=1.6, cmap="viridis", lw=0, vmin=0, vmax=60, label="executed")
+            ax.plot(cmd[:, 0], cmd[:, 1], color=mb_style.MUTED, lw=0.7, ls=(0, (2.5, 1.5)), label="commanded")
+        ax.plot(ue[:, 0], ue[:, 1], color=mb_style.INK, lw=1.1, label="executed (joint log)")
         ax.set_aspect("equal"); ax.set_xlim(-lim, lim); ax.set_ylim(lim, -lim); ax.grid(False)
         ax.set_xticks([-15, 0, 15]); ax.set_yticks([-15, 0, 15])
-        ax.set_title(name.replace(" (2 s, first session)", ", 2 s"), loc="center", pad=2)
+        ax.set_title(name[0].upper() + name[1:].replace(" (2 s, first session)", ", 2 s"), loc="center", pad=2)
         ax.set_xlabel("$u$ (mm)", labelpad=1)
         if ax is not axs[0]:
             ax.set_yticklabels([])
     axs[0].set_ylabel("$v$ (mm)", labelpad=1)
-    cax = fig.add_axes([0.912, 0.30, 0.012, 0.48])
-    cb = fig.colorbar(sc, cax=cax); cb.set_label("speed (mm/s)", labelpad=1.5); cb.outline.set_linewidth(0.4)
-    cb.ax.tick_params(length=1.5, pad=1); cb.set_ticks([0, 30, 60])
-    fig.subplots_adjust(left=0.115, right=0.9, bottom=0.27, top=0.86)
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper center", ncol=2, bbox_to_anchor=(0.55, 1.0), handlelength=1.8)
+    fig.subplots_adjust(left=0.105, right=0.995, bottom=0.25, top=0.76)
     fig.savefig(config.FIG / "mb_real_orbit.pdf")
     plt.close(fig)
 

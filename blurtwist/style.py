@@ -16,6 +16,33 @@ OURS, OURS_FILL = "#E69F00", "#FBE9C6"          # Okabe-Ito orange
 BASE, BASE_FILL = "#0072B2", "#D6E8F4"          # Okabe-Ito blue
 MUTED, MUTED_FILL = "#8C8C8C", "#EDEDED"
 ROBOT = "#000000"
+DEPTH_CMAP = "blurtwist_depth"                  # depth maps: near dark grey, far light grey (Figs. 1 and 4)
+
+
+def _register():
+    """Helvetica Bold / Oblique (matplotlib reads only face 0 of macOS's Helvetica.ttc) and the depth colour map."""
+    import os
+    from matplotlib import font_manager as fm, colormaps
+    from matplotlib.colors import LinearSegmentedColormap
+    if DEPTH_CMAP not in colormaps:
+        colormaps.register(LinearSegmentedColormap.from_list(DEPTH_CMAP, ["#2B2B2B", "#E4E4E4"]))
+    ttc = "/System/Library/Fonts/Helvetica.ttc"
+    if not os.path.exists(ttc):
+        return
+    cache = os.path.expanduser("~/Library/Caches/blurtwist_fonts"); os.makedirs(cache, exist_ok=True)
+    for idx, name in ((1, "Helvetica-Bold"), (2, "Helvetica-Oblique")):
+        out = os.path.join(cache, name + ".ttf")
+        if not os.path.exists(out):
+            try:
+                from fontTools.ttLib import TTCollection
+            except ImportError:
+                return
+            TTCollection(ttc).fonts[idx].save(out)
+        if out not in {f.fname for f in fm.fontManager.ttflist}:
+            fm.fontManager.addfont(out)
+
+
+_register()
 PALETTE = {"blue": (BASE, BASE_FILL), "green": ("#009E73", "#D3EFE6"), "coral": ("#D55E00", "#F7DFCC"),
            "teal": ("#56B4E9", "#DDEFFA"), "purple": ("#CC79A7", "#F5E4EE"), "amber": (OURS, OURS_FILL),
            "gray": (MUTED, MUTED_FILL)}

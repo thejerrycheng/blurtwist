@@ -183,7 +183,7 @@ def main() -> int:
             bi.append(r["blur_px"]); ei.append(min(e1, e2))
         a0.plot(bi, ei, "^", ms=2.0, mfc="none", mew=0.5, color=mb_style.BASE, label="Image as an IMU")
     a0.set_xscale("log"); a0.set_yscale("log"); a0.set_xlabel("predicted blur (px)", labelpad=1); a0.set_ylabel("rotation error (°/s)", labelpad=1)
-    a0.set_title("(a) vs. blur length", loc="left", pad=3)
+    a0.set_title("(a) Error vs. blur length", loc="left", pad=3)
     fig.legend(*a0.get_legend_handles_labels(), loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), handlelength=1, handletextpad=0.3, columnspacing=1.2)
     a1 = axs[1]
     shs = list(res["by_shutter"])
@@ -193,7 +193,7 @@ def main() -> int:
         m, lo, hi = res["by_shutter"][sh]["ew"]
         a1.errorbar(i + 0.3, m, yerr=[[m - lo], [hi - m]], fmt="_", color=mb_style.INK, ms=6, capsize=1.5, lw=0.8)
     a1.set_yscale("log"); a1.set_xticks(range(len(shs))); a1.set_xticklabels(shs); a1.set_xlabel("shutter (s)", labelpad=1)
-    a1.set_title("(b) by shutter", loc="left", pad=3)
+    a1.set_title("(b) Error by shutter", loc="left", pad=3)
     for ax in axs:
         ax.tick_params(length=2, pad=1.5)
     fig.tight_layout(pad=0.2, w_pad=0.6, rect=(0, 0, 1, 0.9))
